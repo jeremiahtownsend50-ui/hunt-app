@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "dataVersion": "2026-12-29",
+ "dataVersion": "2026-12-29.2",
  "statusLabels": {
   "confirmed-2027": "Confirmed for 2027",
   "estimated-from-2026": "Estimated – 2026 date shown in 2027",
@@ -636,14 +636,24 @@
      "notes": ""
     },
     {
-     "title": "Point Saver purchase (if you didn’t apply in 2026)",
+     "title": "Point Saver purchase (Dec 1 – May 15 window)",
      "species": "Deer, Elk, Pronghorn, Spring bear",
-     "date": "2026-11-30",
-     "opens": "2026-07-01",
-     "status": "current-window",
+     "date": "2027-05-15",
+     "opens": "2026-12-01",
+     "status": "estimated-rule-based",
      "date_2026": null,
      "source_url": "https://myodfw.com/articles/how-check-and-earn-preference-points",
-     "notes": "Point Savers sell Dec 1 – May 15 and Jul 1 – Nov 30."
+     "notes": "ODFW says Point Savers can be bought Dec 1 – May 15 and July 1 – Nov 30. You need an adult hunting license and can't also apply for other hunts in the same series."
+    },
+    {
+     "title": "Point Saver purchase (July 1 – Nov 30 window)",
+     "species": "Deer, Elk, Pronghorn, Spring bear",
+     "date": "2027-11-30",
+     "opens": "2027-07-01",
+     "status": "estimated-rule-based",
+     "date_2026": "2026-11-30",
+     "source_url": "https://myodfw.com/articles/how-check-and-earn-preference-points",
+     "notes": "Second Point Saver window. You can't buy one if you already applied in that series this year."
     }
    ],
    "results_dates": [],
@@ -674,7 +684,7 @@
     "https://myodfw.com/big-game-hunting/seasons"
    ],
    "notes": "",
-   "last_verified": "2026-11-10"
+   "last_verified": "2026-12-29"
   },
   {
    "state": "UT",
@@ -1050,14 +1060,24 @@
    "residents_only_notes": "",
    "deadlines": [
     {
-     "title": "2027 drawing permit hunts",
+     "title": "2027 drawing permit hunts (closed)",
      "species": "Moose, Caribou, Sheep, Goat, Bison, Muskox, Elk, Brown bear",
      "date": "2026-12-15",
      "opens": "2026-11-01",
      "status": "confirmed-2027",
      "date_2026": null,
      "source_url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.draw",
-     "notes": "Nov 1, 8 a.m. – Dec 15, 5 p.m. AKST for 2027 permits."
+     "notes": "Closed. Applications for 2027 permits ran Nov 1 to Dec 15, 2026. Results are expected Feb 19, 2027."
+    },
+    {
+     "title": "2028 drawing permit hunts",
+     "species": "Moose, Caribou, Sheep, Goat, Bison, Muskox, Elk, Brown bear",
+     "date": "2027-12-15",
+     "opens": "2027-11-01",
+     "status": "estimated-rule-based",
+     "date_2026": "2026-12-15",
+     "source_url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.draw",
+     "notes": "ADF&G's standing application period is Nov 1, 8 a.m. to Dec 15, 5 p.m. AKST."
     }
    ],
    "results_dates": [
@@ -1088,7 +1108,7 @@
     "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.draw"
    ],
    "notes": "No point system. Some species require a guide for nonresidents.",
-   "last_verified": "2026-11-10"
+   "last_verified": "2026-12-29"
   }
  ],
  "not_researched": [],

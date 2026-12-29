@@ -260,3 +260,6 @@ button.primary.copied{background:var(--success);border-color:var(--success);colo
 .pw-sheet input.pw-ti{border-color:transparent;border-radius:0}
 .pw-sheet .pw-x{background:none;border:0;color:#999;font-size:20px;padding:0}
 .slist .srow .mute,.pcard summary .mute{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.alink{display:inline-flex;align-items:center;min-height:32px;font-size:13.5px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mmeta .alink{min-height:28px;font-size:12.5px}

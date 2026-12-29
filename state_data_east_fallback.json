@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "dataVersion": "2026-11-10",
+ "dataVersion": "2026-12-29.2",
  "statusLabels": {
   "confirmed-2027": "Confirmed for 2027",
   "estimated-from-2026": "Estimated – 2026 date shown in 2027",
@@ -37,10 +37,10 @@
     {
      "title": "Preference point purchase window",
      "species": "Deer, Antelope, Turkey seasons",
-     "date": "2026-12-15",
-     "opens": "2026-09-15",
-     "status": "current-window",
-     "date_2026": null,
+     "date": "2027-12-15",
+     "opens": "2027-09-15",
+     "status": "estimated-rule-based",
+     "date_2026": "2026-12-15",
      "source_url": "https://gfp.sd.gov/preference-points/",
      "notes": "Points sold Sept 15 – Dec 15 to applicants unsuccessful that year."
     },
@@ -111,7 +111,7 @@
     "https://gfp.sd.gov/userdocs/docs/2026elk.pdf"
    ],
    "notes": "",
-   "last_verified": "2026-11-10"
+   "last_verified": "2026-12-29"
   },
   {
    "state": "ND",
@@ -173,7 +173,7 @@
    "state": "KS",
    "state_name": "Kansas",
    "agency": "Kansas Department of Wildlife and Parks",
-   "agency_url": "https://ksoutdoors.gov/Hunting/Applications-and-Fees/Deer/",
+   "agency_url": "https://www.ksoutdoors.gov/outdoor-activities/hunting-in-kansas/what-to-hunt/big-game/deer",
    "point_system": {
     "type": "preference",
     "summary": "Preference points used in the nonresident white-tailed deer draw and the resident antelope draw. Point automatic if unsuccessful, or buy one ($ below) during the application period. Reset if you don’t apply or buy a point within 5 years.",
@@ -582,12 +582,12 @@
    "residents_only_notes": "Elk: Wisconsin residents only.",
    "deadlines": [
     {
-     "title": "Bear application",
+     "title": "2028 bear season application",
      "species": "Black bear",
-     "date": "2026-12-10",
+     "date": "2027-12-10",
      "opens": null,
      "status": "estimated-rule-based",
-     "date_2026": null,
+     "date_2026": "2026-12-10",
      "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsPermitApplicationDeadlines",
      "notes": "DNR table: bear applications due Dec 10 each year."
     },
@@ -635,7 +635,7 @@
     "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsPermitApplicationDeadlines"
    ],
    "notes": "",
-   "last_verified": "2026-11-10"
+   "last_verified": "2026-12-29"
   },
   {
    "state": "TN",
@@ -808,7 +808,7 @@
    "state": "MO",
    "state_name": "Missouri",
    "agency": "Missouri Department of Conservation",
-   "agency_url": "https://mdc.mo.gov/sites/default/files/2026-04/Elk%20Hunting%20Digest_2026_508.pdf",
+   "agency_url": "https://mdc.mo.gov/hunting-trapping/species/elk/elk-application-process",
    "point_system": {
     "type": "none",
     "summary": "Random drawing, residents only; drawn hunters wait 10 years for that permit type. No antlerless permits in 2026.",

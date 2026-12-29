@@ -741,7 +741,7 @@
     "opens": "2026-10-12",
     "status": "confirmed-2027",
     "source_url": "https://dlnr.hawaii.gov/recreation/files/2026/10/2027-Lana%CA%BBi-Axis-Deer-Hunt-Announcement_DOFAW-webpage_Letterhead_SDM.pdf",
-    "notes": "Applications for the 2027 season ran Oct 12 to Nov 13, 2026."
+    "notes": "Closed. Applications for the 2027 season ran Oct 12 to Nov 13, 2026."
    },
    {
     "title": "Lānaʻi axis deer (next season) – Application",
@@ -1335,15 +1335,19 @@
   "agency": "Kentucky Department of Fish & Wildlife Resources",
   "agency_url": "https://fw.ky.gov/Hunt/Pages/Elk-Hunting-Regs.aspx",
   "point_system": {
-   "type": "none",
+   "type": "none (elk); preference (deer quota hunts)",
    "species": [
-    "Elk"
+    "Elk",
+    "Deer quota hunts"
    ],
    "residents_only": false,
-   "notes": "Pure random lottery, no preference or bonus points. Residents who apply for the most years without drawing are auto-entered in a resident-only Loyalty Redraw for unclaimed permits. Nonresidents capped at 10% of drawn permits. Drawn hunters are blocked from reapplying for 3 years."
+   "notes": "Pure random lottery, no preference or bonus points. Residents who apply for the most years without drawing are auto-entered in a resident-only Loyalty Redraw for unclaimed permits. Nonresidents capped at 10% of drawn permits. Drawn hunters are blocked from reapplying for 3 years. Deer quota hunts use preference points: one point per species each year you miss or choose the 'do not hunt' option. You lose your points if you skip a year. Groups use the average of members' points.",
+   "last_verified": "2026-12-29"
   },
   "species": [
-   "Elk"
+   "Elk",
+   "Deer",
+   "Bear"
   ],
   "residents_only_notes": "Open to nonresidents (max 10% of drawn permits). The Loyalty Redraw for unpurchased permits is resident-only.",
   "deadlines": [
@@ -1370,6 +1374,35 @@
     "status": "estimated_from_2026",
     "notes": "Drawn hunters must buy the permit by midnight June 15. Loyalty Redraw winners have until June 30. Unit-choice application is also due June 30.",
     "source_url": "https://fw.ky.gov/Hunt/Pages/Elk-Hunting-Regs.aspx"
+   },
+   {
+    "title": "Deer quota hunts – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-09-30 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-09-30",
+    "source_url": "https://fw.ky.gov/News/Pages/Fall-quota-hunt-application-period-open-through-Sept-30-2026.aspx",
+    "notes": "2026 window was Sept 1 to Sept 30, midnight CT."
+   },
+   {
+    "title": "Deer quota hunts – Point-only purchase",
+    "species": "Deer",
+    "type": "point_only",
+    "date": "2027-09-30 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-09-30",
+    "source_url": "https://fw.ky.gov/Hunt/Pages/Quota-Hunts.aspx",
+    "notes": "Choose the 'do not hunt' option during the quota application period."
+   },
+   {
+    "title": "Statewide deer and bear",
+    "species": "Deer, Bear",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+    "notes": "Statewide deer and bear permits are over the counter."
    }
   ],
   "results_dates": [
@@ -1380,7 +1413,8 @@
     "status": "estimated_from_2026",
     "notes": "In 2026, winners were announced May 9 at the KY Elk & Outdoor Fest and posted in My Profile by 5 p.m. ET May 13. The 2027 date isn't announced.",
     "source_url": "https://fw.ky.gov/News/Pages/Apply-for-the-Kentucky-Elk-Hunt-Drawing-by-April-30.aspx"
-   }
+   },
+   "Deer quota hunts: posted in My Profile (Oct 9 in 2026)"
   ],
   "fees": {
    "fee_year": "2026-27 license year (Mar 1, 2026 to Feb 28, 2027)",
@@ -1418,6 +1452,27 @@
      "amount": null,
      "notes": "No points",
      "source_url": "https://fw.ky.gov/Hunt/Pages/Elk-Hunting-Regs.aspx"
+    },
+    "deer_permit": {
+     "amount": 37,
+     "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+     "last_verified": "2026-12-29"
+    },
+    "additional_deer_permit": {
+     "amount": 15.86,
+     "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+     "last_verified": "2026-12-29"
+    },
+    "bear_permit": {
+     "amount": 31.71,
+     "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+     "last_verified": "2026-12-29"
+    },
+    "quota_hunt_application": {
+     "amount": "$3 minimum",
+     "source_url": "https://fw.ky.gov/News/Pages/Fall-quota-hunt-application-period-open-through-Sept-30-2026.aspx",
+     "last_verified": "2026-12-29",
+     "notes": "Nonrefundable"
     }
    },
    "nonresident": {
@@ -1454,6 +1509,27 @@
      "amount": null,
      "notes": "No points",
      "source_url": "https://fw.ky.gov/Hunt/Pages/Elk-Hunting-Regs.aspx"
+    },
+    "deer_permit": {
+     "amount": 248.4,
+     "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+     "last_verified": "2026-12-29"
+    },
+    "additional_deer_permit": {
+     "amount": 15.86,
+     "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+     "last_verified": "2026-12-29"
+    },
+    "bear_permit": {
+     "amount": 264.25,
+     "source_url": "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
+     "last_verified": "2026-12-29"
+    },
+    "quota_hunt_application": {
+     "amount": "$3 minimum",
+     "source_url": "https://fw.ky.gov/News/Pages/Fall-quota-hunt-application-period-open-through-Sept-30-2026.aspx",
+     "last_verified": "2026-12-29",
+     "notes": "Nonrefundable"
     }
    }
   },
@@ -1466,14 +1542,17 @@
    "If drawn, buy your elk permit and annual hunting license by midnight June 15, or it goes to the resident-only Loyalty Redraw.",
    "After drawing, apply for a hunting unit (up to 5 choices, random assignment) by June 30. Up to 3 drawn hunters can apply for units as a party.",
    "There are no points and no point-only purchase. Unclaimed permits go to the resident Loyalty Redraw, and there's no public leftover sale. An Out-of-Zone elk permit is sold over the counter for counties outside the 16-county elk zone.",
-   "Drawn hunters are blocked for 3 years and must complete the post-season survey by the end of February, or they can't apply the next year."
+   "Drawn hunters are blocked for 3 years and must complete the post-season survey by the end of February, or they can't apply the next year.",
+   "DEER QUOTA HUNTS: apply at app.fw.ky.gov/Quota during Sept 1–30. Nonresidents are limited to 10% of each deer quota hunt pool. If drawn, buy a hunting license and deer permit."
   ],
   "sources": [
    "https://fw.ky.gov/Hunt/Pages/Elk-Hunting-Regs.aspx",
    "https://fw.ky.gov/Licenses/Pages/Fees.aspx",
-   "https://fw.ky.gov/News/Pages/Apply-for-the-Kentucky-Elk-Hunt-Drawing-by-April-30.aspx"
+   "https://fw.ky.gov/News/Pages/Apply-for-the-Kentucky-Elk-Hunt-Drawing-by-April-30.aspx",
+   "https://fw.ky.gov/Hunt/Pages/Quota-Hunts.aspx",
+   "https://fw.ky.gov/News/Pages/Fall-quota-hunt-application-period-open-through-Sept-30-2026.aspx"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "residents_only_notes": "The general bear lottery is for Louisiana residents. Nonresidents who own 40 or more acres in Bear Areas 1–4 can enter the landowner lottery.",
@@ -1756,7 +1835,7 @@
   "state": "MD",
   "state_name": "Maryland",
   "agency": "Maryland Department of Natural Resources",
-  "agency_url": "https://www.eregulations.com/maryland/hunting/black-bear-hunting",
+  "agency_url": "https://dnr.maryland.gov/huntersguide/pages/blackbearhunt.aspx",
   "point_system": {
    "residents_only": false,
    "last_verified": "2026-12-29",
@@ -1903,15 +1982,18 @@
   "agency": "Maine Department of Inland Fisheries & Wildlife",
   "agency_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/species/moose/moose-permit.html",
   "point_system": {
-   "type": "bonus",
+   "type": "bonus (moose); none (antlerless deer)",
    "species": [
     "Moose"
    ],
    "residents_only": false,
-   "notes": "Moose uses bonus points, earned on a sliding scale per unsuccessful year: years 1-5 earn 1 point, 6-10 earn 2, 11-15 earn 3, 16+ earn 10. Points are lost if you skip 2 consecutive years, receive a permit, or give incorrect ID info. Residents get at least 90% of permits statewide, nonresidents up to 8%, and lodges up to 2%. Nonresidents may buy extra current-year chances. After drawing a permit there's a 3-year waiting period. Residents 65+ with 30+ points are guaranteed a permit. Maine also runs an antlerless-deer permit lottery, which isn't detailed here."
+   "notes": "Moose uses bonus points, earned on a sliding scale per unsuccessful year: years 1-5 earn 1 point, 6-10 earn 2, 11-15 earn 3, 16+ earn 10. Points are lost if you skip 2 consecutive years, receive a permit, or give incorrect ID info. Residents get at least 90% of permits statewide, nonresidents up to 8%, and lodges up to 2%. Nonresidents may buy extra current-year chances. After drawing a permit there's a 3-year waiting period. Residents 65+ with 30+ points are guaranteed a permit. The antlerless deer permit lottery is a random computerized drawing with no points.",
+   "last_verified": "2026-12-29"
   },
   "species": [
-   "Moose"
+   "Moose",
+   "Deer",
+   "Bear"
   ],
   "residents_only_notes": "Open to nonresidents (separate allocation, up to 8% statewide and 10% per WMD and season combined with lodges).",
   "deadlines": [
@@ -1930,6 +2012,35 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/species/moose/moose-permit.html",
     "notes": "Bonus-point-only option at the same $15 fee, same window."
+   },
+   {
+    "title": "Antlerless deer permit lottery – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-08-03 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-08-03",
+    "source_url": "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+    "notes": "2026 window was June 25 to Aug 3, 11:59 p.m."
+   },
+   {
+    "title": "Antlerless deer – Buy permit if drawn",
+    "species": "Deer",
+    "type": "purchase_deadline_if_drawn",
+    "date": "2027-09-10 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-09-10",
+    "source_url": "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+    "notes": "2026 payment deadline was Sept 10."
+   },
+   {
+    "title": "Bear permit",
+    "species": "Bear",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting-laws/bear.html",
+    "notes": "Bear permits are over the counter."
    }
   ],
   "results_dates": [
@@ -1940,7 +2051,8 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/species/moose/moose-permit.html",
     "notes": "2026 drawing was Sat June 20 in Acton, with results online by 6 p.m. The permit purchase deadline was July 16, 2026 at 11:59 p.m."
-   }
+   },
+   "Antlerless deer: Aug 13 in 2026"
   ],
   "fees": {
    "fee_year": "2026 (lottery) / 2026-27 licenses (fees exclude agent fee)",
@@ -1956,6 +2068,32 @@
     "moose_permit_if_drawn": {
      "amount": 52,
      "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/species/moose/moose-permit.html"
+    },
+    "antlerless_deer_application": {
+     "amount": 0,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+     "last_verified": "2026-12-29"
+    },
+    "antlerless_deer_permit": {
+     "amount": 12,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+     "last_verified": "2026-12-29",
+     "notes": "Plus $2 agent fee"
+    },
+    "bear_permit": {
+     "amount": 10,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting-laws/bear.html",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_permit": {
+     "amount": 13,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/licenses-permits.html",
+     "last_verified": "2026-12-29"
+    },
+    "archery_license": {
+     "amount": 26,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/licenses-permits.html",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
@@ -1975,6 +2113,32 @@
     "moose_permit_if_drawn": {
      "amount": 585,
      "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/species/moose/moose-permit.html"
+    },
+    "antlerless_deer_application": {
+     "amount": 0,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+     "last_verified": "2026-12-29"
+    },
+    "antlerless_deer_permit": {
+     "amount": 12,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+     "last_verified": "2026-12-29",
+     "notes": "Plus $2 agent fee"
+    },
+    "bear_permit": {
+     "amount": 74,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting-laws/bear.html",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_permit": {
+     "amount": 69,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/licenses-permits.html",
+     "last_verified": "2026-12-29"
+    },
+    "archery_license": {
+     "amount": 75,
+     "source_url": "https://www.maine.gov/ifw/hunting-trapping/hunting/licenses-permits.html",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -1985,32 +2149,38 @@
    "Not a group application. Your one sub-permittee can hunt with you. Fees are nonrefundable.",
    "For points only, choose the bonus-point-only option ($15). Apply at least every other year to keep your points.",
    "The drawing is in late June (June 20 in 2026), with results online that evening. Pay for the permit by the mid-July deadline ($52 resident, $585 nonresident).",
-   "Unclaimed permits aren't sold over the counter. There's also a moose permit auction and permit swap and transfer rules."
+   "Unclaimed permits aren't sold over the counter. There's also a moose permit auction and permit swap and transfer rules.",
+   "ANTLERLESS DEER: buy a big game license before applying. Apply free online (June 25–Aug 3 in 2026) with up to two WMD choices. If drawn, pay $12 plus a $2 agent fee. Leftovers go on sale in mid-September."
   ],
   "sources": [
    "https://www.maine.gov/ifw/hunting-trapping/hunting/species/moose/moose-permit.html",
    "https://www.maine.gov/ifw/hunting-trapping/hunting/licenses-permits.html",
    "https://mooselottery.web.maine.gov/online/moose/",
-   "https://moose.informe.org/"
+   "https://moose.informe.org/",
+   "https://www.maine.gov/ifw/hunting-trapping/any-deer-permit.html",
+   "https://www.maine.gov/ifw/hunting-trapping/hunting/species/deer/antlerless-deer-permit-lottery.html",
+   "https://www.maine.gov/ifw/hunting-trapping/hunting-laws/bear.html"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "state": "MI",
   "agency": "Michigan Department of Natural Resources",
   "agency_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/elk",
   "point_system": {
-   "type": "weighted (elk); preference (bear)",
+   "type": "weighted (elk); preference (bear); none (deer)",
    "species": [
     "Elk",
     "Black bear"
    ],
    "residents_only": true,
-   "notes": "Elk uses a weighted lottery: 1 chance per past unsuccessful year since 2003, plus 1 for the current application, and it's RESIDENTS ONLY. Bear uses preference points (highest points drawn first) and is open to nonresidents, capped at 5% of licenses per hunt. After an any-elk license you're ineligible for life; after an antlerless-only license, for 10 years. Buying a leftover bear license resets bear points to 0."
+   "notes": "Elk uses a weighted lottery: 1 chance per past unsuccessful year since 2003, plus 1 for the current application, and it's RESIDENTS ONLY. Bear uses preference points (highest points drawn first) and is open to nonresidents, capped at 5% of licenses per hunt. After an any-elk license you're ineligible for life; after an antlerless-only license, for 10 years. Buying a leftover bear license resets bear points to 0. Deer licenses are over the counter. Reserved deer hunts and the Pure Michigan Hunt are random drawings. The Upper Peninsula antlerless access drawing was eliminated in 2026.",
+   "last_verified": "2026-12-29"
   },
   "species": [
    "Elk",
-   "Black bear"
+   "Black bear",
+   "Deer"
   ],
   "residents_only_notes": "ELK IS MICHIGAN-RESIDENT ONLY. Nonresidents can't apply or build chances. Nonresidents may apply for bear (max 5% of licenses in any hunt number).",
   "deadlines": [
@@ -2037,6 +2207,35 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/bear",
     "notes": "Choose the 'preference point only' option, in the same window. It can be set to auto-renew."
+   },
+   {
+    "title": "2027 Pure Michigan Hunt drawing – Application",
+    "species": "Deer, Elk, Bear",
+    "type": "application",
+    "date": "2026-12-31",
+    "opens": "2026-01-01",
+    "status": "current-window",
+    "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+    "notes": "Applications for the 2027 Pure Michigan Hunt run Jan 1 to Dec 31, 2026. $5 each, unlimited entries. Nonresident winners can't get the elk license."
+   },
+   {
+    "title": "Reserved deer hunts – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-08-15 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-08-15",
+    "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+    "notes": "2026 window was July 15 to Aug 15. One application per year."
+   },
+   {
+    "title": "Deer licenses",
+    "species": "Deer",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+    "notes": "Single, combo and universal antlerless deer licenses are over the counter."
    }
   ],
   "results_dates": [
@@ -2047,7 +2246,9 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/elk",
     "notes": "2026 results came out June 22 at Michigan.gov/DNRLicenses, in the DNR Hunt Fish app, or at 517-284-9453."
-   }
+   },
+   "Reserved deer hunts: Aug 31 in 2026",
+   "2027 Pure Michigan Hunt: January 2027"
   ],
   "fees": {
    "fee_year": "2026 license year (base license valid through March 31, 2027)",
@@ -2075,6 +2276,31 @@
     "dnr_sportcard_if_no_drivers_license": {
      "amount": 1,
      "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/elk"
+    },
+    "single_deer_license": {
+     "amount": 20,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "deer_combo_license": {
+     "amount": 40,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "universal_antlerless_deer_license": {
+     "amount": 20,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "reserved_deer_hunt_application": {
+     "amount": 5,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "pure_michigan_hunt_application": {
+     "amount": 5,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
@@ -2095,6 +2321,31 @@
      "amount": 25,
      "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/bear",
      "notes": "The DNR bear fee table lists $25 for every age and residency column. Verify at checkout."
+    },
+    "single_deer_license": {
+     "amount": 20,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "deer_combo_license": {
+     "amount": 190,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "universal_antlerless_deer_license": {
+     "amount": 20,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "reserved_deer_hunt_application": {
+     "amount": 5,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
+    },
+    "pure_michigan_hunt_application": {
+     "amount": 5,
+     "source_url": "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -2106,15 +2357,19 @@
    "Applications are nonrefundable ($5).",
    "Check results in late June (June 22 in 2026). Drawn elk hunters must attend the mandatory elk orientation.",
    "If you're not drawn, you automatically get +1 elk chance or +1 bear point for next year.",
-   "Leftover BEAR licenses may go on sale after the draw (buying one resets points to 0). Elk has no leftover sale, but there's an elk/bear hunt transfer program. The Pure Michigan Hunt ($5 each, unlimited, through Dec 31) is a separate lottery that includes an elk license (check agency site for eligibility)."
+   "Leftover BEAR licenses may go on sale after the draw (buying one resets points to 0). Elk has no leftover sale, but there's an elk/bear hunt transfer program. The Pure Michigan Hunt ($5 each, unlimited, through Dec 31) is a separate lottery that includes an elk license (check agency site for eligibility).",
+   "DEER: buy a base license and a deer license. For reserved deer hunts, apply July 15–Aug 15 for $5 and check results at Michigan.gov/DNRLicenses."
   ],
   "sources": [
    "https://www.michigan.gov/dnr/managing-resources/laws/regulations/elk",
    "https://www.michigan.gov/dnr/managing-resources/laws/regulations/bear",
    "https://www.michigan.gov/dnr/about/newsroom/releases/2026/04/28/application-period-for-michigan-elk-hunt-opens-friday",
-   "https://content.govdelivery.com/accounts/MIDNR/bulletins/41c42e0"
+   "https://content.govdelivery.com/accounts/MIDNR/bulletins/41c42e0",
+   "https://www.michigan.gov/dnr/managing-resources/laws/regulations/deer",
+   "https://www.michigan.gov/dnr/things-to-do/hunting/deer/reserved-deer-hunts",
+   "https://www.michigan.gov/dnr/about/newsroom/releases/2026/05/15/nrc-approves-deer-regulation-changes-for-2026-and-2027"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "state": "MN",
@@ -2273,17 +2528,20 @@
   "agency": "Missouri Department of Conservation",
   "agency_url": "https://mdc.mo.gov/hunting-trapping/species/elk/elk-application-process",
   "point_system": {
-   "type": "none",
+   "type": "none (elk, bear); weighted (managed deer hunts)",
    "species": [
     "Elk",
-    "Black bear"
+    "Black bear",
+    "Managed deer hunts"
    ],
-   "residents_only": true,
-   "notes": "Elk and bear are both random drawings with no points, and both are RESIDENTS ONLY. You get 1 application per person per year. At least 10% of elk permits go to approved resident landowners (20+ contiguous acres in Carter, Reynolds or Shannon counties). Drawn elk hunters can't apply again for 10 years. There are no antlerless elk permits currently."
+   "residents_only": false,
+   "notes": "Elk and bear are both random drawings with no points, and both are RESIDENTS ONLY. You get 1 application per person per year. At least 10% of elk permits go to approved resident landowners (20+ contiguous acres in Carter, Reynolds or Shannon counties). Drawn elk hunters can't apply again for 10 years. There are no antlerless elk permits currently. Managed deer hunts use a weighted random drawing. You earn one preference point if you aren't drawn. Apply for only one managed deer hunt per year.",
+   "last_verified": "2026-12-29"
   },
   "species": [
    "Elk",
-   "Black bear"
+   "Black bear",
+   "Deer"
   ],
   "residents_only_notes": "ELK AND BEAR ARE MISSOURI-RESIDENT ONLY. Nonresidents can't apply.",
   "deadlines": [
@@ -2302,6 +2560,25 @@
     "status": "confirmed_2027",
     "source_url": "https://mdc.mo.gov/hunting-trapping/species/elk/elk-application-process",
     "notes": "No points."
+   },
+   {
+    "title": "Managed deer hunts – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-07-31 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-07-31",
+    "source_url": "https://mdc.mo.gov/newsroom/apply-online-mdc-managed-deer-hunts-july",
+    "notes": "2026 window was July 1 to July 31."
+   },
+   {
+    "title": "Regular deer permits",
+    "species": "Deer",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+    "notes": "Regular deer permits are over the counter."
    }
   ],
   "results_dates": [
@@ -2312,7 +2589,8 @@
     "status": "estimated_from_2026",
     "source_url": "https://mdc.mo.gov/sites/default/files/2026-04/Elk%20Hunting%20Digest_2026_508.pdf",
     "notes": "Results available by July 1. Check under Manage Your Account > View My Special Hunt History at mdc.mo.gov/buypermits. Permits are sold starting July 1."
-   }
+   },
+   "Managed deer hunts: available Aug 15 through Jan 15"
   ],
   "fees": {
    "fee_year": "2026 permit year",
@@ -2334,6 +2612,31 @@
     "resident_black_bear_permit_if_drawn": {
      "amount": 25,
      "source_url": "https://mdc.mo.gov/sites/default/files/2026-04/Black%20Bear%20Hunting%20Digest_2026_508.pdf"
+    },
+    "firearms_any_deer_permit": {
+     "amount": 19.5,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "archers_hunting_permit": {
+     "amount": 22,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "antlerless_deer_permit": {
+     "amount": 7.5,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "managed_deer_hunting_permit": {
+     "amount": 19.5,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "managed_deer_hunt_application": {
+     "amount": "check agency site",
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/managed-hunts-deer",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
@@ -2346,6 +2649,31 @@
      "amount": null,
      "source_url": "https://mdc.mo.gov/sites/default/files/2026-04/Black%20Bear%20Hunting%20Digest_2026_508.pdf",
      "notes": "Not eligible, resident-only"
+    },
+    "firearms_any_deer_permit": {
+     "amount": 360,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "archers_hunting_permit": {
+     "amount": 360,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "antlerless_deer_permit": {
+     "amount": 34,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "managed_deer_hunting_permit": {
+     "amount": 360,
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "managed_deer_hunt_application": {
+     "amount": "check agency site",
+     "source_url": "https://mdc.mo.gov/hunting-trapping/species/deer/managed-hunts-deer",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -2355,15 +2683,19 @@
    "From May 1-31, submit ONE Resident Antlered Elk Application ($10) and/or ONE Black Bear application ($10, choose a Bear Management Zone). Must be 11+ by opening day.",
    "No parties, no points, and applications are nonrefundable and nontransferable. Resident landowners must be approved before applying to use the landowner allocation.",
    "Check results by July 1. If drawn, buy your elk permit ($50) or bear permit ($25) starting July 1.",
-   "There's no leftover sale. Bear hunters must call 800-668-4045 each day to check whether the zone harvest quota has been met."
+   "There's no leftover sale. Bear hunters must call 800-668-4045 each day to check whether the zone harvest quota has been met.",
+   "MANAGED DEER HUNTS: apply online at mdc.mo.gov/managedhunt July 1–31 with your Conservation number. Groups of up to six. If drawn, buy the managed deer permit starting Aug 15."
   ],
   "sources": [
    "https://mdc.mo.gov/hunting-trapping/species/elk/elk-application-process",
    "https://mdc.mo.gov/sites/default/files/2026-04/Elk%20Hunting%20Digest_2026_508.pdf",
    "https://mdc.mo.gov/sites/default/files/2026-04/Black%20Bear%20Hunting%20Digest_2026_508.pdf",
-   "https://mdc.mo.gov/hunting-trapping/species/bear/bear-application-draw-process"
+   "https://mdc.mo.gov/hunting-trapping/species/bear/bear-application-draw-process",
+   "https://mdc.mo.gov/hunting-trapping/species/deer/managed-hunts-deer",
+   "https://mdc.mo.gov/newsroom/apply-online-mdc-managed-deer-hunts-july",
+   "https://mdc.mo.gov/hunting-trapping/species/deer/deer-permits"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "residents_only_notes": "",
@@ -2968,15 +3300,18 @@
   "agency": "New Hampshire Fish and Game Department",
   "agency_url": "https://www.wildlife.nh.gov/hunting-nh/moose-hunting-new-hampshire/moose-hunt-lottery",
   "point_system": {
-   "type": "bonus",
+   "type": "bonus (moose); none (deer)",
    "species": [
     "Moose"
    ],
    "residents_only": false,
-   "notes": "Bonus points give 1 extra chance per consecutive year applied without being drawn. You can apply for a point only. Points are lost if you miss a year or accept a permit. One application per person per year. About 85% of permits go to residents, and the nonresident cap is based on the prior year's nonresident hunting license sales. Only 33 permits in 2026 (odds 1 in 109 resident, 1 in 495 nonresident)."
+   "notes": "Bonus points give 1 extra chance per consecutive year applied without being drawn. You can apply for a point only. Points are lost if you miss a year or accept a permit. One application per person per year. About 85% of permits go to residents, and the nonresident cap is based on the prior year's nonresident hunting license sales. Only 33 permits in 2026 (odds 1 in 109 resident, 1 in 495 nonresident). Deer and bear licenses are over the counter. Unit L and M antlerless permits are first-come, first-served.",
+   "last_verified": "2026-12-29"
   },
   "species": [
-   "Moose"
+   "Moose",
+   "Deer",
+   "Bear"
   ],
   "residents_only_notes": "Open to nonresidents (capped, about 15% of permits).",
   "deadlines": [
@@ -2995,6 +3330,15 @@
     "status": "estimated_from_2026",
     "source_url": "https://nhfishgame.com/2026/05/07/the-2026-nh-moose-hunt-lottery-deadline-is-friday-may-29/",
     "notes": "Bonus-point-only application, same deadline."
+   },
+   {
+    "title": "Deer and bear",
+    "species": "Deer, Bear",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://www.wildlife.nh.gov/hunting-nh/deer-hunting-new-hampshire/unit-l-and-m-antlerless-only-deer-permits",
+    "notes": "Unit L and M antlerless permits went on sale July 14 in 2026, first-come, first-served."
    }
   ],
   "results_dates": [
@@ -3020,8 +3364,40 @@
      "source_url": "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Fis-1102.09"
     },
     "hunting_license": {
-     "amount": "check agency site",
-     "source_url": "https://www.wildlife.nh.gov/hunting-nh/moose-hunting-new-hampshire/moose-hunt-lottery"
+     "amount": 32,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29",
+     "notes": "Plus $2.50 habitat fee and transaction fee"
+    },
+    "archery_license": {
+     "amount": 32,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_license": {
+     "amount": 16,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "bear_license": {
+     "amount": 16,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "special_deer_archery_permit": {
+     "amount": 26,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "unit_l_antlerless_permit": {
+     "amount": 26,
+     "source_url": "https://www.wildlife.nh.gov/hunting-nh/deer-hunting-new-hampshire/unit-l-and-m-antlerless-only-deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "unit_m_antlerless_permit": {
+     "amount": 36,
+     "source_url": "https://www.wildlife.nh.gov/hunting-nh/deer-hunting-new-hampshire/unit-l-and-m-antlerless-only-deer-permits",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
@@ -3035,8 +3411,40 @@
      "source_url": "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Fis-1102.09"
     },
     "hunting_license": {
-     "amount": "check agency site",
-     "source_url": "https://www.wildlife.nh.gov/hunting-nh/moose-hunting-new-hampshire/moose-hunt-lottery"
+     "amount": 113,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29",
+     "notes": "Plus $2.50 habitat fee and transaction fee"
+    },
+    "archery_license": {
+     "amount": 83,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_license": {
+     "amount": 41,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "bear_license": {
+     "amount": 48,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "special_deer_archery_permit": {
+     "amount": 26,
+     "source_url": "https://www.wildlife.nh.gov/licenses-and-permits/license-prices",
+     "last_verified": "2026-12-29"
+    },
+    "unit_l_antlerless_permit": {
+     "amount": 26,
+     "source_url": "https://www.wildlife.nh.gov/hunting-nh/deer-hunting-new-hampshire/unit-l-and-m-antlerless-only-deer-permits",
+     "last_verified": "2026-12-29"
+    },
+    "unit_m_antlerless_permit": {
+     "amount": 36,
+     "source_url": "https://www.wildlife.nh.gov/hunting-nh/deer-hunting-new-hampshire/unit-l-and-m-antlerless-only-deer-permits",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -3047,15 +3455,18 @@
    "No group applications, but winners may hunt with a subpermittee and guide.",
    "If you can't hunt this year, submit a bonus-point-only application to keep your streak. Missing a year wipes your points.",
    "There's a random computerized drawing in mid-June, and winners are notified by mail. Pay the permit fee ($150 resident, $500 nonresident). Alternates are drawn too.",
-   "There's no leftover sale. The season is 9 days starting the third Saturday in October."
+   "There's no leftover sale. The season is 9 days starting the third Saturday in October.",
+   "DEER AND BEAR: buy licenses over the counter. Unit L and M antlerless permits are sold first-come, first-served online or at headquarters in Concord."
   ],
   "sources": [
    "https://www.wildlife.nh.gov/hunting-nh/moose-hunting-new-hampshire/moose-hunt-lottery",
    "https://nhfishgame.com/2026/05/07/the-2026-nh-moose-hunt-lottery-deadline-is-friday-may-29/",
    "https://nhfishgame.com/2026/06/19/lucky-day-for-2026-new-hampshire-moose-hunt-permit-winners/",
-   "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Fis-1102.09"
+   "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Fis-1102.09",
+   "https://www.wildlife.nh.gov/hunting-nh/deer-hunting-new-hampshire/unit-l-and-m-antlerless-only-deer-permits",
+   "https://www.wildlife.nh.gov/licenses-and-permits/license-prices"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "residents_only_notes": "",
@@ -3557,15 +3968,18 @@
   "agency": "Pennsylvania Game Commission",
   "agency_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/get-started-hunting/elk-hunting",
   "point_system": {
-   "type": "bonus",
+   "type": "bonus (elk); none (deer)",
    "species": [
     "Elk"
    ],
    "residents_only": false,
-   "notes": "Starting 2026, PA uses one consolidated bonus-point pool, gaining 1 point per unsuccessful application or point-only purchase. Points reset to 0 when drawn. Each application can list up to 5 season/zone/antlered-or-antlerless choices, with no fallback. Nonresidents are capped at 10% of licenses. There's a limit of one bull per lifetime."
+   "notes": "Starting 2026, PA uses one consolidated bonus-point pool, gaining 1 point per unsuccessful application or point-only purchase. Points reset to 0 when drawn. Each application can list up to 5 season/zone/antlered-or-antlerless choices, with no fallback. Nonresidents are capped at 10% of licenses. There's a limit of one bull per lifetime. Antlerless deer licenses are sold in rounds, not drawn. Middle Creek and Pymatuning controlled deer hunts are drawings.",
+   "last_verified": "2026-12-29"
   },
   "species": [
-   "Elk"
+   "Elk",
+   "Deer",
+   "Bear"
   ],
   "residents_only_notes": "Open to nonresidents, capped at 10% of licenses. Since Jan 1, 2026, every applicant, including nonresidents, must already hold a valid PA general hunting license to apply or buy a point.",
   "deadlines": [
@@ -3584,6 +3998,45 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
     "notes": "A bonus-point-only purchase (code 577) is sold during the same window as the application. You can buy one application OR one point per license year."
+   },
+   {
+    "title": "Middle Creek archery deer hunt – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-08-26 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-08-26",
+    "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/special-hunt-applications",
+    "notes": "2026 deadline was Aug 26."
+   },
+   {
+    "title": "Pymatuning controlled deer hunt – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-09-07 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-09-07",
+    "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/special-hunt-applications",
+    "notes": "2026 deadline was Sept 7."
+   },
+   {
+    "title": "Middle Creek late flintlock/archery deer hunt – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-10-23 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-10-23",
+    "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/special-hunt-applications",
+    "notes": "2026 deadline was Oct 23."
+   },
+   {
+    "title": "Antlerless deer licenses",
+    "species": "Deer",
+    "type": "application",
+    "date": "n/a (sold in rounds; no draw)",
+    "status": "n/a",
+    "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/antlerless-deer-license",
+    "notes": "In 2026, residents could buy starting June 22 and nonresidents starting July 13."
    }
   ],
   "results_dates": [
@@ -3594,7 +4047,8 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.pa.gov/services/pgc/apply-for-an-elk-license",
     "notes": "In 2026, the drawing concluded Saturday, July 25 at the Elk Expo in Benezette. Winners were notified by phone or email, otherwise by mail."
-   }
+   },
+   "Controlled deer hunts: posted in HuntFishPA (Sept 7, Sept 21 and Nov 4 in 2026)"
   ],
   "fees": {
    "fee_year": "2026-27 license year (PA license year July 1 to June 30)",
@@ -3615,6 +4069,36 @@
     "elk_license_if_drawn_antlered_or_antlerless": {
      "amount": 25,
      "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf"
+    },
+    "antlerless_deer_license": {
+     "amount": 6.97,
+     "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/antlerless-deer-license",
+     "last_verified": "2026-12-29"
+    },
+    "archery_license": {
+     "amount": 16.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_license": {
+     "amount": 11.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "bear_license": {
+     "amount": 16.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "dmap_permit": {
+     "amount": 10.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "controlled_deer_hunt_application": {
+     "amount": "check agency site",
+     "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/special-hunt-applications",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
@@ -3634,6 +4118,36 @@
     "elk_license_if_drawn_antlered_or_antlerless": {
      "amount": 250,
      "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf"
+    },
+    "antlerless_deer_license": {
+     "amount": 26.97,
+     "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/antlerless-deer-license",
+     "last_verified": "2026-12-29"
+    },
+    "archery_license": {
+     "amount": 26.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_license": {
+     "amount": 21.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "bear_license": {
+     "amount": 36.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "dmap_permit": {
+     "amount": 35.97,
+     "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
+     "last_verified": "2026-12-29"
+    },
+    "controlled_deer_hunt_application": {
+     "amount": "check agency site",
+     "source_url": "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/special-hunt-applications",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -3645,15 +4159,18 @@
    "You can edit zone or antler choices in HuntFishPA until the window closes. Switching between application and point-only requires voiding and rebuying.",
    "If you only want a point, buy the 'Elk Bonus Point Only' ($11.97) instead. You won't be entered in that year's drawing.",
    "The drawing ends in late July at the Elk Expo in Benezette. If drawn, buy the elk license ($25 resident, $250 nonresident). Points reset to 0, and you can take only one bull per lifetime.",
-   "Unsuccessful applicants automatically gain 1 bonus point. There's no leftover sale for elk."
+   "Unsuccessful applicants automatically gain 1 bonus point. There's no leftover sale for elk.",
+   "DEER: buy antlerless licenses in rounds on HuntFishPA or at an agent. Apply for Middle Creek or Pymatuning controlled deer hunts through HuntFishPA."
   ],
   "sources": [
    "https://www.pa.gov/services/pgc/apply-for-an-elk-license",
    "https://www.pa.gov/agencies/pgc/huntingandtrapping/get-started-hunting/elk-hunting",
    "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/hunttrap/licensesandpermits/2026%20instructions%20for%20issuing%20agents%20manual.pdf",
-   "https://www.pa.gov/agencies/pgc/newsroom/highlights-from-today-s-commissioners-meeting5"
+   "https://www.pa.gov/agencies/pgc/newsroom/highlights-from-today-s-commissioners-meeting5",
+   "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/antlerless-deer-license",
+   "https://www.pa.gov/agencies/pgc/huntingandtrapping/licenses-and-permits/special-hunt-applications"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "residents_only_notes": "",
@@ -3934,10 +4451,12 @@
    {
     "species": "Deer, Pronghorn",
     "type": "point_only",
-    "date": "2026-12-15",
-    "status": "estimated_from_2026",
-    "source_url": "https://gfp.sd.gov/hunt-fish-license/",
-    "notes": "Point-only purchase online Sept 15 to Dec 15 (published as a standing window), or opt in on the application."
+    "date": "2027-12-15",
+    "status": "estimated-rule-based",
+    "source_url": "https://gfp.sd.gov/preference-points/",
+    "notes": "GFP lists preference point purchases as Sept 15 to Dec 15 in Go Outdoors South Dakota. You can also opt in on your application.",
+    "opens": "2027-09-15",
+    "date_2026": "2026-12-15"
    }
   ],
   "results_dates": [
@@ -4070,9 +4589,10 @@
    "https://gfp.sd.gov/userdocs/docs/2026elk.pdf",
    "https://gfp.sd.gov/userdocs/docs/combined-deer-app.pdf",
    "https://gfp.sd.gov/userdocs/docs/firearmsantelope.pdf",
-   "https://gfp.sd.gov/license-types/"
+   "https://gfp.sd.gov/license-types/",
+   "https://gfp.sd.gov/preference-points/"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "state": "TN",
@@ -4418,10 +4938,13 @@
     "Elk"
    ],
    "residents_only": false,
-   "notes": "Random-number lottery with no preference or bonus points. In 2026 there were only 5 antlered licenses. One must go to a resident of the elk management zone, and at most 1 can go to an out-of-state hunter. Winners can't reapply for 3 consecutive years. Alternates are drawn at the same time."
+   "notes": "Random-number lottery with no preference or bonus points. In 2026 there were only 5 antlered licenses. One must go to a resident of the elk management zone, and at most 1 can go to an out-of-state hunter. Winners can't reapply for 3 consecutive years. Alternates are drawn at the same time. Quota hunts for deer and other species are random drawings.",
+   "last_verified": "2026-12-29"
   },
   "species": [
-   "Elk"
+   "Elk",
+   "Deer",
+   "Bear"
   ],
   "residents_only_notes": "Nonresidents may apply but can win at most 1 license per year.",
   "deadlines": [
@@ -4440,6 +4963,35 @@
     "status": "confirmed_2027",
     "source_url": "https://dwr.virginia.gov/wildlife/elk/hunting/elk-lottery/",
     "notes": "No points."
+   },
+   {
+    "title": "Deer quota hunts (early group) – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-08-28 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-08-28",
+    "source_url": "https://dwr.virginia.gov/hunting/quota-hunts/",
+    "notes": "Most 2026 deer quota hunts were due Aug 28. Deadlines vary by hunt."
+   },
+   {
+    "title": "Deer quota hunts (later group) – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-09-25 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-09-25",
+    "source_url": "https://dwr.virginia.gov/hunting/quota-hunts/",
+    "notes": "Several 2026 deer quota hunts were due Sept 25. Check each hunt's deadline."
+   },
+   {
+    "title": "Regular deer and bear",
+    "species": "Deer, Bear",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+    "notes": "Regular deer and bear licenses are over the counter."
    }
   ],
   "results_dates": [
@@ -4450,7 +5002,8 @@
     "status": "estimated_from_2026",
     "source_url": "https://dwr.virginia.gov/wildlife/elk/hunting/elk-lottery/",
     "notes": "2026 winners were notified by May 30. Winners have 30 days from notification to buy the license."
-   }
+   },
+   "Quota hunts: by email and in your Go Outdoors Virginia account"
   ],
   "fees": {
    "fee_year": "current DWR license fee schedule. The elk lottery page still lists older 2026 amounts ($15/$20 application, $40/$400 license).",
@@ -4471,7 +5024,34 @@
     },
     "deer_turkey_license": {
      "amount": 28,
-     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/"
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "bear_license": {
+     "amount": 26,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "archery_license": {
+     "amount": 23,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloading_license": {
+     "amount": 23,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "bonus_deer_permit": {
+     "amount": 18,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "quota_hunt_application": {
+     "amount": 7.5,
+     "source_url": "https://dwr.virginia.gov/hunting/quota-hunts/",
+     "last_verified": "2026-12-29",
+     "notes": "Per hunt, nonrefundable"
     }
    },
    "nonresident": {
@@ -4488,6 +5068,37 @@
      "amount": 401,
      "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
      "notes": "The 2026 lottery page said $400."
+    },
+    "deer_turkey_license": {
+     "amount": 136,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "bear_license": {
+     "amount": 176,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "archery_license": {
+     "amount": 46,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloading_license": {
+     "amount": 46,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "bonus_deer_permit": {
+     "amount": 31,
+     "source_url": "https://dwr.virginia.gov/hunting/regulations/licenses/",
+     "last_verified": "2026-12-29"
+    },
+    "quota_hunt_application": {
+     "amount": 7.5,
+     "source_url": "https://dwr.virginia.gov/hunting/quota-hunts/",
+     "last_verified": "2026-12-29",
+     "notes": "Per hunt, nonrefundable"
     }
    }
   },
@@ -4497,29 +5108,34 @@
    "Apply during the window (Feb 1 to Mar 31 in 2026). The application fee is nonrefundable.",
    "There are no groups or parties and no points. Each applicant gets a random number, and licenses are offered in number order (1 zone-resident slot, max 1 nonresident).",
    "Winners are notified by about May 30 and have 30 days to buy the special elk license. Unbought licenses go to pre-drawn alternates.",
-   "There's no leftover or over-the-counter sale for zone elk. Winners sit out 3 years."
+   "There's no leftover or over-the-counter sale for zone elk. Winners sit out 3 years.",
+   "QUOTA HUNTS: apply online through Go Outdoors Virginia. Each hunt costs $7.50 and has its own deadline (Aug 28 or Sept 25 for deer in 2026)."
   ],
   "sources": [
    "https://dwr.virginia.gov/wildlife/elk/hunting/elk-lottery/",
    "https://dwr.virginia.gov/hunting/regulations/licenses/",
-   "https://dwr.virginia.gov/wildlife/elk/hunting/"
+   "https://dwr.virginia.gov/wildlife/elk/hunting/",
+   "https://dwr.virginia.gov/hunting/quota-hunts/"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "state": "VT",
   "agency": "Vermont Fish & Wildlife Department",
   "agency_url": "https://www.vtfishandwildlife.com/licenses-and-lotteries/lotteries/moose-lottery",
   "point_system": {
-   "type": "bonus",
+   "type": "bonus (moose); none (antlerless deer)",
    "species": [
     "Moose"
    ],
    "residents_only": false,
-   "notes": "Moose uses bonus points: unsuccessful applicants gain a point, but only with consecutive annual applications, and missing a year loses them. You can buy a bonus point only. Anyone who held a permit in the past 5 years can't apply or buy a point. In 2026 there were 79 lottery permits, all in WMU E1/E2, plus 5 veteran permits, 3 Special Opportunity permits and 3 auctioned permits. Vermont also runs an antlerless deer muzzleloader lottery, which isn't detailed here."
+   "notes": "Moose uses bonus points: unsuccessful applicants gain a point, but only with consecutive annual applications, and missing a year loses them. You can buy a bonus point only. Anyone who held a permit in the past 5 years can't apply or buy a point. In 2026 there were 79 lottery permits, all in WMU E1/E2, plus 5 veteran permits, 3 Special Opportunity permits and 3 auctioned permits. Vermont also runs an antlerless deer muzzleloader lottery, which isn't detailed here. The antlerless deer lottery is a randomized computer drawing with no points.",
+   "last_verified": "2026-12-29"
   },
   "species": [
-   "Moose"
+   "Moose",
+   "Deer",
+   "Bear"
   ],
   "residents_only_notes": "Open to nonresidents, who pay higher fees. Check the agency site for any nonresident cap.",
   "deadlines": [
@@ -4538,6 +5154,25 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.vtfishandwildlife.com/press-releases/vermont-moose-hunt-application-deadline-june-17",
     "notes": "Bonus-point purchase on the same application and deadline. Point-only fee: check agency site."
+   },
+   {
+    "title": "Antlerless deer lottery – Application",
+    "species": "Deer",
+    "type": "application",
+    "date": "2027-07-22 (check agency site)",
+    "status": "estimated-from-2026",
+    "date_2026": "2026-07-22",
+    "source_url": "https://www.vtfishandwildlife.com/press-releases/vermont-antlerless-deer-permit-applications-are-available",
+    "notes": "2026 deadline was July 22."
+   },
+   {
+    "title": "Bear",
+    "species": "Bear",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+    "notes": "Early bear season tags are over the counter."
    }
   ],
   "results_dates": [
@@ -4548,14 +5183,16 @@
     "status": "estimated_from_2026",
     "source_url": "https://www.vtfishandwildlife.com/press-releases/vermont-moose-hunt-application-deadline-june-17",
     "notes": "The 2026 drawing was scheduled for July 15. Look up winners on the VT F&W site."
-   }
+   },
+   "Antlerless deer: Aug 19 in 2026"
   ],
   "fees": {
-   "fee_year": "2026",
+   "fee_year": "2026 moose lottery; 2027 license fees",
    "resident": {
     "hunting_license": {
      "amount": 28,
-     "source_url": "https://legislature.vermont.gov/statutes/section/10/105/04255"
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
     },
     "moose_lottery_application": {
      "amount": 10,
@@ -4568,12 +5205,38 @@
     "bonus_point_only": {
      "amount": "check agency site",
      "source_url": "https://www.vtfishandwildlife.com/licenses-and-lotteries/lotteries/moose-lottery"
+    },
+    "archery_deer": {
+     "amount": 23,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_deer": {
+     "amount": 23,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "early_bear": {
+     "amount": 5,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "second_buck_tag": {
+     "amount": 25,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "antlerless_deer_application": {
+     "amount": "check agency site",
+     "source_url": "https://www.vtfishandwildlife.com/antlerless-deer-lottery",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
     "hunting_license": {
      "amount": 102,
-     "source_url": "https://legislature.vermont.gov/statutes/section/10/105/04255"
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
     },
     "moose_lottery_application": {
      "amount": 25,
@@ -4586,6 +5249,31 @@
     "bonus_point_only": {
      "amount": "check agency site",
      "source_url": "https://www.vtfishandwildlife.com/licenses-and-lotteries/lotteries/moose-lottery"
+    },
+    "archery_deer": {
+     "amount": 38,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "muzzleloader_deer": {
+     "amount": 40,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "early_bear": {
+     "amount": 15,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "second_buck_tag": {
+     "amount": 38,
+     "source_url": "https://www.eregulations.com/vermont/hunting/2027-license-fees",
+     "last_verified": "2026-12-29"
+    },
+    "antlerless_deer_application": {
+     "amount": "check agency site",
+     "source_url": "https://www.vtfishandwildlife.com/antlerless-deer-lottery",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -4595,16 +5283,21 @@
    "Apply online when the lottery opens (April) through the mid-June deadline ($10 resident, $25 nonresident). Choose archery (Oct 1-7) or regular season and the permit type.",
    "No group applications. Apply EVERY year (or buy a bonus point) to keep your points.",
    "The drawing is in mid-July. Winners buy the moose permit ($100 resident, $350 nonresident).",
-   "There's no leftover sale. A moose permit auction (min bid $1,500, deadline in early August) is the backup option."
+   "There's no leftover sale. A moose permit auction (min bid $1,500, deadline in early August) is the backup option.",
+   "ANTLERLESS DEER: apply online or at a license agent (by July 22 in 2026). If you win, reprint your license to get the permit."
   ],
   "sources": [
    "https://www.vtfishandwildlife.com/licenses-and-lotteries/lotteries/moose-lottery",
    "https://www.vtfishandwildlife.com/press-releases/vermont-moose-hunt-application-deadline-june-17",
    "https://www.vtfishandwildlife.com/press-releases/vermont-allocates-moose-hunting-permits-2026",
    "https://legislature.vermont.gov/statutes/section/10/105/04255",
-   "https://anrweb.vt.gov/FWD/FW/mooselotterybonuspointlookup.aspx"
+   "https://anrweb.vt.gov/FWD/FW/mooselotterybonuspointlookup.aspx",
+   "https://www.vtfishandwildlife.com/press-releases/vermont-antlerless-deer-permit-applications-are-available",
+   "https://www.vtfishandwildlife.com/press-releases/vermont-antlerless-deer-permit-winners-announced",
+   "https://www.vtfishandwildlife.com/antlerless-deer-lottery",
+   "https://www.eregulations.com/vermont/hunting/2027-license-fees"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "state": "WI",
@@ -4621,7 +5314,8 @@
   },
   "species": [
    "Elk",
-   "Black bear"
+   "Black bear",
+   "Deer"
   ],
   "residents_only_notes": "ELK IS RESIDENT-ONLY whenever 100 or fewer licenses are allocated, which is the current situation. Bear is open to nonresidents.",
   "deadlines": [
@@ -4647,7 +5341,8 @@
     "date": "2026-12-10",
     "status": "confirmed_2027",
     "source_url": "https://dnr.wisconsin.gov/topic/hunt/bear",
-    "notes": "For the 2027 season. DNR: 'The deadline for bear season applications is always December 10, before the season begins.'"
+    "notes": "Closed. The application for the 2027 bear season was due Dec 10, 2026. Results come in early February.",
+    "title": "2027 Black bear season – Application (closed)"
    },
    {
     "species": "Black bear",
@@ -4655,7 +5350,37 @@
     "date": "2026-12-10",
     "status": "confirmed_2027",
     "source_url": "https://dnr.wisconsin.gov/topic/hunt/bear",
+    "notes": "Closed. The preference-point-only option for the 2027 season was due Dec 10, 2026.",
+    "title": "2027 Black bear season – Point-only purchase (closed)"
+   },
+   {
+    "title": "2028 Black bear season – Application",
+    "species": "Black bear",
+    "type": "application",
+    "date": "2027-12-10",
+    "status": "estimated-rule-based",
+    "date_2026": "2026-12-10",
+    "source_url": "https://dnr.wisconsin.gov/topic/hunt/bear",
+    "notes": "DNR says the bear application deadline is always Dec 10 before the season."
+   },
+   {
+    "title": "2028 Black bear season – Point-only purchase",
+    "species": "Black bear",
+    "type": "point_only",
+    "date": "2027-12-10",
+    "status": "estimated-rule-based",
+    "date_2026": "2026-12-10",
+    "source_url": "https://dnr.wisconsin.gov/topic/hunt/bear",
     "notes": "Choose the preference-point-only option on the bear application."
+   },
+   {
+    "title": "Deer",
+    "species": "Deer",
+    "type": "application",
+    "date": "n/a (no draw; over the counter)",
+    "status": "n/a",
+    "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+    "notes": "Deer licenses are over the counter. Bonus antlerless authorizations went on sale Aug 17 in 2026."
    }
   ],
   "results_dates": [
@@ -4699,6 +5424,26 @@
     "gun_deer_license_otc": {
      "amount": 24,
      "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees"
+    },
+    "archery_or_crossbow_license": {
+     "amount": 24,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
+    },
+    "bonus_antlerless_authorization": {
+     "amount": 12,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
+    },
+    "sports_license": {
+     "amount": 60,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
+    },
+    "conservation_patron_license": {
+     "amount": 165,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
     }
    },
    "nonresident": {
@@ -4718,6 +5463,26 @@
     "gun_deer_license_otc": {
      "amount": 200,
      "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees"
+    },
+    "archery_or_crossbow_license": {
+     "amount": 200,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
+    },
+    "bonus_antlerless_authorization": {
+     "amount": 20,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
+    },
+    "sports_license": {
+     "amount": 295,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
+    },
+    "conservation_patron_license": {
+     "amount": 620,
+     "source_url": "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
+     "last_verified": "2026-12-29"
     }
    }
   },
@@ -4729,16 +5494,18 @@
    "Elk winners are notified in early June, must take the mandatory DNR elk hunter education course, then buy the $49 elk license. It's a once-in-a-lifetime license, and transferring it makes both people ineligible for the future.",
    "BEAR: by Dec 10, apply on Go Wild ($4.50), choosing a zone or the preference-point-only option. If you're not drawn, you gain 1 point.",
    "Bear drawing results come out in early February. Winners buy the Class A bear license ($49 resident, $251 nonresident).",
-   "There's no leftover sale for elk. Bear and elk awards can be transferred under the DNR permit-transfer rules."
+   "There's no leftover sale for elk. Bear and elk awards can be transferred under the DNR permit-transfer rules.",
+   "DEER: no draw. Buy a gun, archery or crossbow license on Go Wild. Bonus antlerless authorizations go on sale in August (Aug 17 in 2026)."
   ],
   "sources": [
    "https://dnr.wisconsin.gov/topic/hunt/elkhunting",
    "https://dnr.wisconsin.gov/topic/hunt/bear",
    "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsLicenseFees",
    "https://dnr.wisconsin.gov/topic/Hunt/regulations/OnlineHuntingRegulations/LicensingRequirementsPermitApplicationDeadlines",
-   "https://dnr.wisconsin.gov/newsroom/release/123136"
+   "https://dnr.wisconsin.gov/newsroom/release/123136",
+   "https://dnr.wisconsin.gov/newsroom/release/129271"
   ],
-  "last_verified": "2026-11-10"
+  "last_verified": "2026-12-29"
  },
  {
   "state": "WV",
