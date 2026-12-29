@@ -110,7 +110,7 @@ const Draws = (() => {
     const deadlines = all.filter(d => !d.na), notApplicable = all.filter(d => d.na);
     const src = (s.sources || []).map(x => typeof x === 'string' ? { url: x } : { url: pick(x, 'url', 'source_url'), title: pick(x, 'title', 'name') });
     const results = [].concat(s.results_dates || []).map(r => typeof r === 'string' ? r : [pick(r, 'title', 'species', 'label'), pick(r, 'date', 'dates', 'window'), pick(r, 'notes')].filter(Boolean).join(': '));
-    const n = { code, name: pick(s, 'state_name', 'name') || NAMES[code] || code, agency: pick(s, 'agency') || '', agencyUrl: pick(s, 'agency_url', 'agencyUrl'), points,
+    const n = { species: [].concat(species), code, name: pick(s, 'state_name', 'name') || NAMES[code] || code, agency: pick(s, 'agency') || '', agencyUrl: pick(s, 'agency_url', 'agencyUrl'), points,
       deadlines, notApplicable, fees: feeRows(s.fees), feeYear: s.fees && !Array.isArray(s.fees) ? s.fees.fee_year || '' : '', residentOnlyNote: pick(s, 'residents_only_notes', 'residentOnlyNote') || '', notes: pick(s, 'notes') || '', guideSteps: [].concat(s.guide_steps || []), resultsDates: results, sources: src, lastVerified: pick(s, 'last_verified'), region };
     n.flags = flagsFor(n, s);
     return n;
@@ -127,7 +127,7 @@ const Draws = (() => {
     const add = (j, region) => arr(j).forEach(s => { try { const n = norm(s, region); if (!NAMES[n.code]) return bad.push(n.code); const o = map.get(n.code); if (o) { // fill gaps from the earlier (fallback) record
       n.replaced = o.region;
       if (n.points && o.points) { n.points.calc ??= o.points.calc; n.points.lossRule ??= o.points.lossRule; } else if (!n.points) n.points = o.points;
-      for (const k of ['fees', 'deadlines', 'guideSteps', 'resultsDates', 'sources']) if (!n[k].length && !(k === 'deadlines' && n.notApplicable?.length)) n[k] = o[k];
+      for (const k of ['species', 'fees', 'deadlines', 'guideSteps', 'resultsDates', 'sources']) if (!n[k].length && !(k === 'deadlines' && n.notApplicable?.length)) n[k] = o[k];
       for (const k of ['agency', 'agencyUrl', 'residentOnlyNote', 'notes']) if (!n[k]) n[k] = o[k];
       if (o.region === 'east-fallback' && n.region === 'east') mergeFallbackDates(n, o); }
     if (n.points) { n.points.calc ??= n.points.calcGuess || null; if (/;/.test(n.points.type) && !['nd', 'cubed', 'squared'].includes(n.points.calc)) n.points.calc = null; } // mixed systems: no single odds formula
@@ -139,9 +139,9 @@ const Draws = (() => {
       notResearched: (meta.not_researched || []).filter(c => !map.has(c)), eastLoaded: !!east, sources: { west: !!west, east: !!east, fallback: !!fb }, bad, states: [...map.values()].sort((a, b) => a.name.localeCompare(b.name)) };
     return data;
   }
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
   const daysTo = d => Math.round((new Date(d + 'T12:00') - new Date(today() + 'T12:00')) / 864e5);
-  const badge = s => ({ 'confirmed-2027': '<span class="badge ok">Confirmed 2027</span>', 'current-window': '<span class="badge blue">Open now</span>', 'estimated-from-2026': '<span class="badge warn">Estimated (2026 date)</span>', 'estimated-rule-based': '<span class="badge warn">Estimated (annual rule)</span>', missing: '<span class="badge bad">Date not found</span>' }[s] || '');
+  const badge = s => ({ 'confirmed-2027': '<span class="badge ok">Confirmed 2027</span>', 'current-window': '<span class="badge blue">Open now</span>', 'estimated-from-2026': '<span class="badge warn">Estimated (2026 date)</span>', 'estimated-rule-based': '<span class="badge warn">Estimated (annual rule)</span>', missing: '<span class="badge bad">Not posted · check agency site</span>' }[s] || '');
   const weight = (calc, p, code) => {
     p = +p || 0;
     if (calc === 'squared') return `${p * p + 1} draw chance${p * p + 1 > 1 ? 's' : ''} (points² + 1)`;
@@ -179,33 +179,97 @@ const Draws = (() => {
   return { chips, flagDetail, dateLabel, load, today, daysTo, badge, weight, allDeadlines, ics, checkReminders, LOSS_YEARS };
 })();
 
-Views.draws = async (sub = 'deadlines', params = {}) => {
-  const d = await Draws.load();
-  const tabs = `<div class="segs" style="margin-bottom:8px">${[['deadlines', 'Deadlines'], ['points', 'My points'], ['guide', 'State guides']].map(([k, n]) => `<button class="${sub === k ? 'on' : ''}" onclick="location.hash='#/draws/${k}'">${n}</button>`).join('')}</div>`;
+const DrawUI = (() => {
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const ext = (u, t, cls = '') => u ? '<a class="' + cls + '" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : '';
+  const hasPts = s => !!(s && s.points && s.points.type !== 'none');
+  const left = x => { if (!x.date) return ''; const n = Draws.daysTo(x.date); return n < 0 ? 'Passed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days'; };
+  const urgency = x => { if (!x.date) return ''; const n = Draws.daysTo(x.date); return n < 0 ? 'past' : n <= 14 ? 'soon' : n <= 45 ? 'near' : ''; };
+  const dateBox = x => {
+    if (x.date) return '<div class="dbox ' + urgency(x) + '"><span>' + MON[+x.date.slice(5, 7) - 1] + '</span><b>' + +x.date.slice(8) + '</b><i>' + x.date.slice(0, 4) + '</i></div>';
+    if (x.month) return '<div class="dbox"><span>' + MON[+x.month.slice(5) - 1] + '</span><b>?</b><i>' + x.month.slice(0, 4) + '</i></div>';
+    return '<div class="dbox"><span>TBD</span><b>–</b><i>&nbsp;</i></div>';
+  };
+  const monthKey = x => (x.date || x.month || '').slice(0, 7);
+  const monthName = k => k ? MONL[+k.slice(5) - 1] + ' ' + k.slice(0, 4) : 'Date not posted yet';
+  const speciesOf = s => [...new Set([...(s.species || []), ...((s.points && s.points.species) || [])])].filter(x => x !== 'All draw species');
+  const ptType = s => hasPts(s) ? s.points.type : 'No points';
+  const matches = (s, q) => {
+    q = q.trim().toLowerCase(); if (!q) return true;
+    if (q.length <= 2) return s.code.toLowerCase().startsWith(q) || s.name.toLowerCase().startsWith(q);
+    return s.name.toLowerCase().includes(q) || s.code.toLowerCase() === q || speciesOf(s).some(sp => sp.toLowerCase().includes(q));
+  };
+  const searchBox = (ph, id = 'dsearch') => '<div class="dsearch"><input id="' + id + '" type="search" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" autocomplete="off" enterkeyhint="search"></div>';
+  return { MON, ext, hasPts, left, urgency, dateBox, monthKey, monthName, speciesOf, ptType, matches, searchBox };
+})();
+
+Views.draws = async (sub = 'home', params = {}) => {
+  const d = await Draws.load(), U = DrawUI;
+  const tabs = '<nav class="dtabs" aria-label="Draw planner">' + [['home', 'Home'], ['deadlines', 'Deadlines'], ['points', 'My points'], ['guide', 'States']].map(([k, n]) => '<a class="' + (sub === k ? 'on' : '') + '" href="#/draws' + (k === 'home' ? '' : '/' + k) + '"' + (sub === k ? ' aria-current="page"' : '') + '>' + n + '</a>').join('') + '</nav>';
   const pts = await DB.all('points'); const myStates = new Set(pts.filter(p => +p.points > 0 || p.applying).map(p => p.state));
-  const disc = `<div class="note">${esc(d.disclaimer)} Data version ${esc(d.dataVersion)}.${d.sources.east ? '' : ' Eastern/Plains states are from the built-in fallback list (state_data_east.json not found).'}</div>`;
+  const disc = '<div class="note">' + esc(d.disclaimer) + ' Data version ' + esc(d.dataVersion) + '.' + (d.sources.east ? '' : ' Eastern/Plains states are from the built-in fallback list (state_data_east.json not found).') + '</div>';
   const byCode = Object.fromEntries(d.states.map(s => [s.code, s]));
+  const all = Draws.allDeadlines(d);
+  const upcoming = all.filter(x => x.date && Draws.daysTo(x.date) >= 0);
+  const nextFor = c => upcoming.find(x => x.state === c);
+  const head = '<div class="dhead"><h1>Draw planner</h1><span class="mute">' + d.states.length + ' states</span></div>' + tabs;
+  const stateRow = s => { const nx = nextFor(s.code); return '<li data-st="' + s.code + '"><a class="srow" href="#/draws/guide?st=' + s.code + '"><span class="scode">' + s.code + '</span><span class="grow"><b>' + esc(s.name) + '</b>' + (myStates.has(s.code) ? ' <span class="mystar" title="In My points">★</span>' : '') + '<span class="mute">' + esc(U.ptType(s)) + ' · ' + (nx ? 'next ' + fmtD(nx.date) : s.deadlines.some(x => !x.date) ? 'date not posted' : s.deadlines.length ? 'deadlines passed' : 'no draw listed') + '</span></span><span class="chev">›</span></a></li>'; };
+  const miniRow = x => '<li><a class="mrow" href="#/draws/guide?st=' + x.state + '&go=deadlines">' + U.dateBox(x) + '<span class="grow"><b>' + esc(x.stateName) + '</b><span class="mtitle">' + esc(x.title) + '</span><span class="mmeta"><span class="left ' + U.urgency(x) + '">' + U.left(x) + '</span>' + Draws.badge(x.status) + '</span></span></a></li>';
+
+  if (sub === 'home') {
+    const mine = upcoming.filter(x => myStates.has(x.state));
+    const hero = mine[0] || upcoming[0];
+    const soon = upcoming.filter(x => Draws.daysTo(x.date) <= 60).length;
+    const totalPts = pts.reduce((a, p) => a + (+p.points || 0), 0);
+    const myList = [...myStates].filter(c => byCode[c]).sort((a, b) => ((nextFor(a) || {}).date || '9999').localeCompare((nextFor(b) || {}).date || '9999'));
+    const rest = upcoming.filter(x => x !== hero).slice(0, 6);
+    const heroHtml = hero ? '<section class="card hl dhero"><div class="eyebrow">' + (mine[0] ? 'Your next deadline' : 'Next deadline') + '</div><div class="dhero-main">' + U.dateBox(hero) + '<div class="grow"><div class="dhero-st">' + esc(hero.stateName) + '</div><div class="dhero-t">' + esc(hero.title) + '</div><div class="mmeta"><span class="left ' + U.urgency(hero) + '">' + (Draws.daysTo(hero.date) > 1 ? U.left(hero) + ' left' : U.left(hero)) + '</span>' + Draws.badge(hero.status) + '</div></div></div>' +
+      (hero.date2026 && hero.status !== 'confirmed-2027' ? '<div class="mute small">2027 date not confirmed. 2026 deadline was ' + fmtD(hero.date2026) + '.</div>' : '') +
+      '<div class="dacts"><a class="btn primary" href="#/draws/guide?st=' + hero.state + '&go=steps">How to apply</a><a class="btn" href="#/draws/guide?st=' + hero.state + '&go=fees">Fees</a></div></section>' : '';
+    render(head + U.searchBox('Find a state or species') + '<ul class="list card slist" id="dresults" hidden></ul><div id="dhome">' + heroHtml +
+      '<div class="dtiles"><a href="#/draws/deadlines"><b>' + soon + '</b><span>due in 60 days</span></a><a href="#/draws/points"><b>' + totalPts + '</b><span>My points</span></a><a href="#/draws/guide"><b>' + d.states.length + '</b><span>State guides</span></a></div>' +
+      (myList.length ? '<h2>My states</h2><ul class="list card slist">' + myList.map(c => { const s = byCode[c], nx = nextFor(c), mineP = pts.filter(p => p.state === c && (+p.points > 0 || p.applying)); return '<li class="mystate"><a class="srow" href="#/draws/guide?st=' + c + '"><span class="scode">' + c + '</span><span class="grow"><b>' + esc(s.name) + '</b><span class="mute">' + mineP.map(p => esc(p.species) + ' ' + (+p.points || 0) + (p.applying ? ' ✓' : '')).join(' · ') + '</span><span class="mute">' + (nx ? 'Next: ' + fmtD(nx.date) + ' (' + U.left(nx) + ')' : 'No upcoming date posted') + '</span></span><span class="chev">›</span></a><div class="dacts sm3"><a class="btn sm" href="#/draws/points?st=' + c + '">Points</a><a class="btn sm" href="#/draws/guide?st=' + c + '&go=fees">Fees</a><a class="btn sm" href="#/draws/guide?st=' + c + '&go=steps">Apply</a></div></li>'; }).join('') + '</ul>'
+        : '<a class="card dcta" href="#/draws/points"><span class="grow"><b>Track your points</b><span class="mute">Add your points and the states you’re applying in. Their deadlines show up here first.</span></span><span class="chev">›</span></a>') +
+      '<div class="spread dsec"><h2>Coming up</h2><a href="#/draws/deadlines">All deadlines ›</a></div><ul class="list card">' + (rest.map(miniRow).join('') || '<li class="mute">No upcoming deadlines posted.</li>') + '</ul>' +
+      '<h2>Browse states</h2><div class="sgrid">' + d.states.map(s => '<a href="#/draws/guide?st=' + s.code + '" title="' + esc(s.name) + '" aria-label="' + esc(s.name) + '" class="' + (myStates.has(s.code) ? 'mine' : '') + '">' + s.code + '</a>').join('') + '</div>' +
+      (d.notResearched.length ? '<p class="mute">Not yet researched: ' + d.notResearched.map(c => esc(c)).join(' · ') + '. Check the state agency directly.</p>' : '') + disc + '</div>');
+    const inp = $('#dsearch'), res = $('#dresults'), home = $('#dhome');
+    inp.oninput = () => { const q = inp.value.trim(); res.hidden = !q; home.hidden = !!q; if (!q) return; const hits = d.states.filter(s => U.matches(s, q)); res.innerHTML = hits.map(stateRow).join('') || '<li class="mute">No state matches “' + esc(q) + '”.</li>'; };
+    inp.onkeydown = e => { if (e.key === 'Enter') { const a = res.querySelector('a'); if (a) location.hash = a.getAttribute('href'); } };
+    return;
+  }
 
   if (sub === 'deadlines') {
     const rem = (await DB.setting('drawReminders')) || {};
     const f = params.f || 'upcoming', st = params.st || '';
-    let list = Draws.allDeadlines(d);
+    let list = all;
     if (f === 'upcoming') list = list.filter(x => !x.date || Draws.daysTo(x.date) >= 0);
     if (f === 'mine') list = list.filter(x => myStates.has(x.state) && (!x.date || Draws.daysTo(x.date) >= 0));
     if (st) list = list.filter(x => x.state === st);
-    render(`<h1>Draws</h1>${tabs}
-    <div class="segs">${[['upcoming', 'Upcoming'], ['mine', 'My states'], ['all', 'All incl. past']].map(([k, n]) => `<button class="${f === k ? 'on' : ''}" onclick="location.hash='#/draws/deadlines?f=${k}'">${n}</button>`).join('')}</div>
-    ${f === 'mine' && !myStates.size ? '<div class="note blue">Add points or tick “applying” in <a href="#/draws/points">My points</a> to fill this list.</div>' : ''}
-    ${st ? `<div class="note blue">Showing ${esc(byCode[st]?.name || st)} only · <a href="#/draws/deadlines">show all</a></div>` : ''}
-    <ul class="list card">${list.map(x => { const n = x.date ? Draws.daysTo(x.date) : null; return `<li style="display:block;padding:10px 0">
-      <div class="spread"><b>${Draws.dateLabel(x)} · ${esc(x.state)}</b>${Draws.badge(x.status)}</div>
-      <div class="t">${esc(x.title)}</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin:3px 0">${x.conflict ? '<span class="badge bad">⚠ Conflicting dates</span>' : ''}${x.check ? '<span class="badge warn">? check agency site</span>' : ''}${Draws.chips(byCode[x.state], ['check', 'conflict'], x.species + ' ' + x.title)}</div><div class="mute small">${esc(x.species)}${x.opens ? ` · opens ${fmtD(x.opens)}` : ''}${n != null ? ` · ${n < 0 ? 'passed' : n === 0 ? 'TODAY' : n + ' days left'}` : ''}${x.date2026 && x.status !== 'confirmed-2027' ? ` · 2026 deadline: ${fmtD(x.date2026)}` : ''}</div>
-      ${x.notes ? `<div class="small">${esc(x.notes)}</div>` : ''}
-      <div class="row small" style="gap:12px;margin-top:4px">${x.sourceUrl ? `<a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">Agency source ↗</a>` : ''}${byCode[x.state].points ? `<a href="#/draws/points?st=${x.state}">Points →</a>` : ''}<a href="#/draws/guide?st=${x.state}">Guide →</a>
-      ${x.date && n >= 0 ? `<label class="check"><input type="checkbox" data-rem="${x.key}" ${rem[x.key] ? 'checked' : ''}> Remind me</label><a href="#" data-ics="${x.key}">＋ Calendar</a>` : ''}</div></li>`; }).join('') || '<li class="mute">Nothing here.</li>'}</ul>
-    <div class="mute small">“Remind me” shows an alert when you open the app in the 7 days before. “＋ Calendar” saves an .ics file with alerts 7 days and 1 day out – the most reliable reminder on a phone.</div>${disc}`);
+    const card = x => { const n = x.date ? Draws.daysTo(x.date) : null, s = byCode[x.state];
+      const flags = (x.conflict ? '<span class="badge bad">⚠ Conflicting dates</span>' : '') + (x.check ? '<span class="badge warn">? check agency site</span>' : '') + Draws.chips(s, ['check', 'conflict'], x.species + ' ' + x.title);
+      return '<details class="dcard" data-q="' + esc((x.state + ' ' + x.stateName + ' ' + x.title + ' ' + x.species).toLowerCase()) + '" data-st="' + x.state + '"' + (st ? ' open' : '') + '><summary>' + U.dateBox(x) + '<span class="grow"><span class="dtop"><b>' + esc(x.stateName) + '</b>' + (rem[x.key] ? '<span class="bell" title="Reminder on">⏰</span>' : '') + '<span class="left ' + U.urgency(x) + '">' + U.left(x) + '</span></span><span class="mtitle">' + esc(x.title) + '</span><span class="mmeta">' + Draws.badge(x.status) + (x.conflict ? '<span class="badge bad">⚠</span>' : '') + '</span></span><span class="chev">›</span></summary>' +
+        '<div class="dbody"><div class="mute">' + esc(Draws.dateLabel(x)) + (x.species ? ' · ' + esc(x.species) : '') + (x.opens ? ' · opens ' + fmtD(x.opens) : '') + '</div>' +
+        (x.date2026 && x.status !== 'confirmed-2027' ? '<div class="dref">2026 deadline: ' + fmtD(x.date2026) + '. Confirm the 2027 date with the agency.</div>' : '') +
+        (flags ? '<div class="flagrow">' + flags + '</div>' : '') + (x.notes ? '<p class="dnote">' + esc(x.notes) + '</p>' : '') +
+        '<div class="dacts"><a class="btn sm" href="#/draws/guide?st=' + x.state + '&go=steps">How to apply</a><a class="btn sm" href="#/draws/guide?st=' + x.state + '&go=fees">Fees</a>' + (U.hasPts(s) ? '<a class="btn sm" href="#/draws/points?st=' + x.state + '">Points</a>' : '') + U.ext(x.sourceUrl, 'Agency ↗', 'btn sm') + '</div>' +
+        (x.date && n >= 0 ? '<div class="drem"><label class="check"><input type="checkbox" data-rem="' + x.key + '" ' + (rem[x.key] ? 'checked' : '') + '> Remind me</label><button class="sm" data-ics="' + x.key + '">＋ Calendar</button></div>' : '') + '</div></details>'; };
+    const groups = []; list.forEach(x => { const k = U.monthKey(x); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k, xs: [] }); g.xs.push(x); });
+    render(head + '<div class="pills">' + [['upcoming', 'Upcoming'], ['mine', 'My states'], ['all', 'All incl. past']].map(([k, n]) => '<a class="' + (f === k ? 'on' : '') + '" href="#/draws/deadlines?f=' + k + (st ? '&st=' + st : '') + '">' + n + '</a>').join('') + '</div>' +
+      U.searchBox('Search deadlines by state or species') +
+      (f === 'mine' && !myStates.size ? '<div class="note blue">Add points or tick “applying” in <a href="#/draws/points">My points</a> to fill this list.</div>' : '') +
+      (st ? '<div class="note blue">Showing ' + esc(byCode[st]?.name || st) + ' only · <a href="#/draws/deadlines">show all</a></div>' : '') +
+      '<p class="mute dhint">Tap a deadline for details, reminders and the guide.</p>' +
+      (groups.map(g => '<section class="dgroup"><h2>' + U.monthName(g.k) + '</h2>' + g.xs.map(card).join('') + '</section>').join('') || '<div class="card mute">Nothing here.</div>') +
+      '<div class="card mute" id="dnone" hidden>No deadlines match.</div>' +
+      '<div class="mute small">“Remind me” shows an alert when you open the app in the 7 days before. “＋ Calendar” saves an .ics file with alerts 7 days and 1 day out – the most reliable reminder on a phone.</div>' + disc);
+    const inp = $('#dsearch');
+    inp.oninput = () => { const q = inp.value.trim().toLowerCase(); let any = false;
+      $$('.dcard').forEach(c => { const hit = !q || (q.length <= 2 ? c.dataset.st.toLowerCase().startsWith(q) || byCode[c.dataset.st].name.toLowerCase().startsWith(q) : c.dataset.q.includes(q)); c.hidden = !hit; any = any || hit; });
+      $$('.dgroup').forEach(g => g.hidden = !g.querySelector('.dcard:not([hidden])')); $('#dnone').hidden = any || !q; };
     $$('[data-rem]').forEach(c => c.onchange = async () => { rem[c.dataset.rem] = c.checked; if (!c.checked) delete rem[c.dataset.rem]; await DB.setting('drawReminders', rem); if (c.checked && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission(); toast(c.checked ? 'Reminder on' : 'Reminder off'); });
-    $$('[data-ics]').forEach(a => a.onclick = e => { e.preventDefault(); const x = list.find(y => y.key === a.dataset.ics); download(`${x.state}-deadline-${x.date}.ics`, Draws.ics(x), 'text/calendar'); });
+    $$('[data-ics]').forEach(a => a.onclick = e => { e.preventDefault(); const x = list.find(y => y.key === a.dataset.ics); download(x.state + '-deadline-' + x.date + '.ics', Draws.ics(x), 'text/calendar'); });
     return;
   }
 
@@ -214,40 +278,67 @@ Views.draws = async (sub = 'deadlines', params = {}) => {
     const pointStates = d.states.filter(s => s.points && s.points.type !== 'none');
     const noPts = d.states.filter(s => !s.points || s.points.type === 'none');
     const rec = (st, sp) => pts.find(p => p.state === st && p.species === sp) || { id: 'pts_' + st + '_' + sp.replace(/\W+/g, '_'), type: 'points', state: st, species: sp, points: 0, lastApplied: '', applying: false };
-    const total = s => s.points.species.reduce((a, sp) => a + (+rec(s.code, sp).points || 0), 0);
-    pointStates.sort((a, b) => (total(b) > 0) - (total(a) > 0) || a.name.localeCompare(b.name));
-    render(`<h1>Draws</h1>${tabs}
-    <p class="mute small">Every state with a point system is prefilled. Enter your points per species; tick “applying” to add that state’s deadlines to <i>My states</i>.</p>
-    ${pointStates.map(s => { const p = s.points, open = params.st === s.code || total(s) > 0; return `<details class="card" ${open ? 'open' : ''} id="st-${s.code}"><summary class="spread"><b>${esc(s.name)}</b><span class="badge">${esc(p.type)}${total(s) ? ' · ' + total(s) + ' pts' : ''}</span></summary>
-      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0">${Draws.chips(s)}</div><p class="small">${esc(p.summary)}</p>${p.lossRule ? `<div class="note small">${esc(p.lossRule)}</div>` : ''}${s.residentOnlyNote ? `<div class="note blue small">${esc(s.residentOnlyNote)}</div>` : ''}
-      <ul class="list">${p.species.map(sp => { const r = rec(s.code, sp), ly = Draws.LOSS_YEARS[s.code], gap = r.lastApplied ? yr - +r.lastApplied : null, risk = ly && gap != null && gap >= ly; return `<li style="display:block">
-        <div class="spread"><b>${esc(sp)}</b><span class="mute small">${Draws.weight(p.calc, r.points)}</span></div>
-        <div class="row" style="gap:8px;align-items:center"><label class="opt">Points <input type="number" min="0" max="40" inputmode="numeric" style="width:70px" data-k="${s.code}|${esc(sp)}" data-f="points" value="${+r.points || 0}"></label>
-        <label class="opt">Last applied <input type="number" min="1990" max="2100" style="width:84px" placeholder="year" data-k="${s.code}|${esc(sp)}" data-f="lastApplied" value="${esc(r.lastApplied)}"></label>
-        <label class="check"><input type="checkbox" data-k="${s.code}|${esc(sp)}" data-f="applying" ${r.applying ? 'checked' : ''}> applying</label></div>
-        ${risk ? `<div class="note red small">Last applied ${r.lastApplied} – points may already be lost (${ly}-year rule). Check your agency account.</div>` : ly && gap === ly - 1 ? `<div class="note small">Apply or buy a point this year to keep these.</div>` : ''}</li>`; }).join('')}</ul>
-      <div class="row small" style="gap:12px"><a href="#/draws/deadlines?st=${s.code}&f=all">Deadlines →</a><a href="#/draws/guide?st=${s.code}">Fees & guide →</a><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Point rules ↗</a><span class="mute">verified ${esc(p.lastVerified)}</span></div></details>`; }).join('')}
-    <div class="card"><h3>No-point states (Deadlines only)</h3><p class="small">${noPts.map(s => `<a href="#/draws/guide?st=${s.code}">${esc(s.name)}</a>`).join(' · ')} – random draws or no current season; see each guide.</p></div>${disc}`);
+    const spList = s => [...new Set([...s.points.species, ...pts.filter(p => p.state === s.code && p.species).map(p => p.species)])];
+    const total = s => spList(s).reduce((a, sp) => a + (+rec(s.code, sp).points || 0), 0);
+    pointStates.sort((a, b) => myStates.has(b.code) - myStates.has(a.code) || a.name.localeCompare(b.name));
+    const badgeTxt = s => esc(s.points.type) + (total(s) ? ' · ' + total(s) + ' pts' : '');
+    render(head + U.searchBox('Find a state') +
+      '<p class="mute dhint">Tap a state to enter points. Tick “Applying” to add that state’s deadlines to My states.</p>' +
+      pointStates.map(s => { const p = s.points, open = params.st ? params.st === s.code : myStates.has(s.code) && myStates.size <= 3; return '<details class="card pcard" ' + (open ? 'open' : '') + ' id="st-' + s.code + '" data-st="' + s.code + '"><summary class="srow"><span class="scode">' + s.code + '</span><span class="grow"><b>' + esc(s.name) + '</b>' + (myStates.has(s.code) ? ' <span class="mystar">★</span>' : '') + '<span class="mute" data-tot>' + badgeTxt(s) + '</span></span><span class="chev">›</span></summary>' +
+      '<ul class="list">' + spList(s).map(sp => { const r = rec(s.code, sp), ly = Draws.LOSS_YEARS[s.code], gap = r.lastApplied ? yr - +r.lastApplied : null, risk = ly && gap != null && gap >= ly, k = s.code + '|' + esc(sp); return '<li class="prow">' +
+        '<div class="spread"><b>' + esc(sp) + '</b><span class="mute small" data-w>' + Draws.weight(p.calc, r.points) + '</span></div>' +
+        '<div class="pctl"><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer ' + esc(sp) + ' points">−</button><input type="number" min="0" max="40" inputmode="numeric" aria-label="' + esc(sp) + ' points" data-k="' + k + '" data-f="points" value="' + (+r.points || 0) + '"><button type="button" data-step="1" aria-label="More ' + esc(sp) + ' points">+</button></div>' +
+        '<label class="check papply"><input type="checkbox" data-k="' + k + '" data-f="applying" ' + (r.applying ? 'checked' : '') + '> Applying</label></div>' +
+        '<label class="plast">Last applied <input type="number" min="1990" max="2100" inputmode="numeric" placeholder="year" data-k="' + k + '" data-f="lastApplied" value="' + esc(r.lastApplied) + '"></label>' +
+        (risk ? '<div class="note red small">Last applied ' + esc(r.lastApplied) + ' – points may already be lost (' + ly + '-year rule). Check your agency account.</div>' : ly && gap === ly - 1 ? '<div class="note small">Apply or buy a point this year to keep these.</div>' : '') + '</li>'; }).join('') + '</ul>' +
+      '<details class="prules"><summary>Point rules</summary><div class="flagrow">' + Draws.chips(s) + '</div><p class="dnote">' + esc(p.summary) + '</p>' + (p.lossRule ? '<div class="note small">' + esc(p.lossRule) + '</div>' : '') + (s.residentOnlyNote ? '<div class="note blue small">' + esc(s.residentOnlyNote) + '</div>' : '') + '<div class="mute">' + U.ext(p.sourceUrl, 'Point rules ↗') + ' · verified ' + esc(p.lastVerified) + '</div></details>' +
+      '<div class="dacts"><a class="btn sm" href="#/draws/deadlines?st=' + s.code + '&f=all">Deadlines</a><a class="btn sm" href="#/draws/guide?st=' + s.code + '&go=fees">Fees</a><a class="btn sm" href="#/draws/guide?st=' + s.code + '&go=steps">How to apply</a></div></details>'; }).join('') +
+      '<div class="card mute" id="dnone" hidden>No point-system state matches.</div>' +
+      '<details class="card prules-wrap"><summary class="spread"><b>No-point states</b><span class="mute">' + noPts.length + ' ›</span></summary><div class="nopts">' + noPts.map(s => '<a href="#/draws/guide?st=' + s.code + '">' + esc(s.name) + '</a>').join('') + '</div><p class="mute">Random draws, over-the-counter licenses or no current season. See each guide.</p></details>' + disc);
+    const inp = $('#dsearch');
+    inp.oninput = () => { const q = inp.value; let any = false; $$('.pcard').forEach(c => { const hit = U.matches(byCode[c.dataset.st], q); c.hidden = !hit; any = any || hit; }); $('#dnone').hidden = any; };
     if (params.st) setTimeout(() => $('#st-' + params.st)?.scrollIntoView({ block: 'start' }), 50);
-    $$('[data-k]').forEach(i => i.onchange = async () => { const [st, sp] = i.dataset.k.split('|'); const r = rec(st, sp); r[i.dataset.f] = i.type === 'checkbox' ? i.checked : i.value; r.updated = Date.now(); await DB.put(r); if (!pts.includes(r)) pts.push(r); toast('Saved'); });
+    const save = async i => { const ix = i.dataset.k.indexOf('|'), st = i.dataset.k.slice(0, ix), sp = i.dataset.k.slice(ix + 1); const r = rec(st, sp); r[i.dataset.f] = i.type === 'checkbox' ? i.checked : i.value; r.updated = Date.now(); await DB.put(r); if (!pts.includes(r)) pts.push(r);
+      const s = byCode[st]; if (i.dataset.f === 'points') { i.closest('.prow').querySelector('[data-w]').textContent = Draws.weight(s.points.calc, r.points); $('#st-' + st + ' [data-tot]').innerHTML = badgeTxt(s); }
+      toast('Saved'); };
+    $$('[data-k]').forEach(i => i.onchange = () => save(i));
+    $$('[data-step]').forEach(b => b.onclick = () => { const i = b.parentElement.querySelector('input'); i.value = Math.max(0, Math.min(40, (+i.value || 0) + +b.dataset.step)); save(i); });
     return;
   }
 
   // guides
   const st = params.st;
-  if (!st) return render(`<h1>Draws</h1>${tabs}<p class="mute small">Point rules, fees and deadlines by state, with the official source for every number.</p>
-    <ul class="list card">${d.states.map(s => `<li><a class="item" href="#/draws/guide?st=${s.code}"><span class="grow"><div class="t">${esc(s.name)}</div><div class="mute small">${esc(s.agency)} · ${s.points && s.points.type !== 'none' ? esc(s.points.type) : 'no points'}</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px">${Draws.chips(s)}</div></span><span class="badge">${s.deadlines.length} deadlines</span></a></li>`).join('')}</ul>
-    ${d.notResearched.length ? `<div class="card"><h3>Not yet researched</h3><p class="small">${d.notResearched.map(c => esc(c)).join(' · ')}: these states have draws but aren't in the data yet. Check the state agency directly.</p></div>` : ''}${disc}`);
-  const s = byCode[st]; if (!s) return render('<p>State not found.</p>');
-  render(`<a href="#/draws/guide">← All states</a><h1>${esc(s.name)}</h1>${tabs}
-  <div class="card"><div class="mute small"><a href="${esc(s.agencyUrl)}" target="_blank" rel="noopener">${esc(s.agency)} ↗</a></div>${s.notes ? `<p class="small">${esc(s.notes)}</p>` : ''}${s.residentOnlyNote ? `<div class="note blue small">${esc(s.residentOnlyNote)}</div>` : ''}
-  </div>${Draws.flagDetail(s)}<div class="card">
-  <h3>Point system</h3>${s.points ? `<p class="small">${esc(s.points.summary)}</p><div class="small"><a href="${esc(s.points.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a> · verified ${esc(s.points.lastVerified)} ${s.points.type !== 'none' && s.points.sourceUrl !== undefined ? ` · <a href="#/draws/points?st=${s.code}">My points →</a>` : ''}</div>` : '<p class="small">No preference or bonus points.</p>'}</div>
-  ${s.guideSteps.length ? `<div class="card"><h3>How to apply</h3><ol class="small">${s.guideSteps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
-  ${s.resultsDates.length ? `<div class="card"><h3>Draw results</h3><ul class="small">${s.resultsDates.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-  <div class="card"><h3>Fees</h3><div style="overflow-x:auto"><table class="small"><tr><th style="text-align:left">Item</th><th>Resident</th><th>Nonresident</th></tr>
-  ${s.fees.map(f => `<tr><td>${esc(f.item)}${f.conflict ? ' <span class="badge bad">⚠ conflict</span>' : ''}${f.notes?.length ? `<div class="small ${f.conflict ? '' : 'mute'}">${esc(f.notes.join(' · '))}</div>` : ''}${f.sourceUrl ? `<div class="mute"><a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">source ↗</a> · verified ${esc(f.lastVerified || s.lastVerified || '')}</div>` : ''}</td><td class="${f.resident === 'check agency site' ? 'warnc' : ''}">${esc(f.resident ?? '—')}</td><td class="${f.nonresident === 'check agency site' ? 'warnc' : ''}">${esc(f.nonresident ?? '—')}</td></tr>`).join('') || '<tr><td colspan="3">check agency site</td></tr>'}</table></div>
-  ${s.feeYear ? `<div class="small">Fee year: ${esc(s.feeYear)}</div>` : ''}<div class="mute small">“check agency site” = not verified from an official fee page yet. Fees change every year; some include vendor or habitat fees.</div></div>
-  <div class="card"><h3>Deadlines</h3><ul class="list">${Draws.allDeadlines({ states: [s] }).map(x => `<li style="display:block"><div class="spread"><b>${Draws.dateLabel(x)}</b>${Draws.badge(x.status)}</div><div>${esc(x.title)} ${x.conflict ? '<span class="badge bad">⚠ conflicting dates</span>' : ''}${x.check ? ' <span class="badge warn">? check agency site</span>' : ''}</div><div class="mute small">${esc(x.species)}${x.date2026 && x.status !== 'confirmed-2027' ? ' · 2026: ' + fmtD(x.date2026) : ''}</div>${x.notes ? `<div class="small">${esc(x.notes)}</div>` : ''}${x.sourceUrl ? `<a class="small" href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">source ↗</a>` : ''}</li>`).join('') || '<li class="mute">No draw to apply for.</li>'}</ul>${s.notApplicable?.length ? `<h3>Not applicable</h3><ul class="small">${s.notApplicable.map(x => `<li>${esc(x.title)}${x.notes ? ': ' + esc(x.notes) : ''}</li>`).join('')}</ul>` : ''}</div>
-  ${s.sources.length ? `<div class="card"><h3>Sources</h3><ul class="small">${s.sources.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.url)}</a></li>`).join('')}</ul>${s.lastVerified ? `<div class="mute small">Last verified ${esc(s.lastVerified)}</div>` : ''}</div>` : ''}${disc}`);
+  if (!st) {
+    render(head + U.searchBox('Find a state or species') +
+      '<p class="mute dhint">Deadlines, fees, point rules and how to apply, with the official source for every number.</p>' +
+      '<ul class="list card slist" id="slist">' + d.states.map(stateRow).join('') + '</ul><div class="card mute" id="dnone" hidden>No state matches.</div>' +
+      (d.notResearched.length ? '<div class="card"><h3>Not yet researched</h3><p class="small">' + d.notResearched.map(c => esc(c)).join(' · ') + ': these states have draws but aren’t in the data yet. Check the state agency directly.</p></div>' : '') + disc);
+    const inp = $('#dsearch');
+    inp.oninput = () => { let any = false; $$('#slist [data-st]').forEach(li => { const hit = U.matches(byCode[li.dataset.st], inp.value); li.hidden = !hit; any = any || hit; }); $('#dnone').hidden = any; $('#slist').hidden = !any; };
+    return;
+  }
+  const s = byCode[st]; if (!s) return render(head + '<div class="card">State not found. <a href="#/draws/guide">See all states</a></div>');
+  const sdl = Draws.allDeadlines({ states: [s] });
+  const nx = nextFor(s.code);
+  const jumps = [['deadlines', 'Deadlines'], ['fees', 'Fees'], ...(s.guideSteps.length ? [['steps', 'Apply']] : []), ['points', 'Points'], ...(s.flags.length ? [['rules', 'Rules']] : [])];
+  const mineP = pts.filter(p => p.state === s.code && (+p.points > 0 || p.applying));
+  const sp = U.speciesOf(s);
+  render(tabs + '<a class="dback" href="#/draws/guide">‹ All states</a><div class="ghead"><span class="scode big2">' + s.code + '</span><div class="grow"><h1>' + esc(s.name) + '</h1>' + U.ext(s.agencyUrl, esc(s.agency) + ' ↗', 'gagency') + '</div></div>' +
+    '<div class="card gsum"><div class="gstats"><div><span class="mute">Next deadline</span><b>' + (nx ? fmtD(nx.date) : sdl.some(x => !x.date) ? 'Not posted' : sdl.length ? 'Passed' : 'None') + '</b>' + (nx ? '<span class="left ' + U.urgency(nx) + '">' + U.left(nx) + '</span>' : '') + '</div><div><span class="mute">Points</span><b>' + esc(U.ptType(s)) + '</b>' + (mineP.length ? '<span class="mute">' + mineP.map(p => esc(p.species) + ' ' + (+p.points || 0)).join(' · ') + '</span>' : '') + '</div></div>' +
+    (sp.length ? '<div class="flagrow">' + sp.map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div>' : '') +
+    (s.notes ? '<p class="dnote">' + esc(s.notes) + '</p>' : '') + (s.residentOnlyNote ? '<div class="note blue">' + esc(s.residentOnlyNote) + '</div>' : '') + '</div>' +
+    '<div class="gjump">' + jumps.map(([k, n]) => '<button type="button" data-go="' + k + '">' + n + '</button>').join('') + '</div>' +
+    '<section class="card gsec" id="g-deadlines"><h2>Deadlines</h2><ul class="list">' + (sdl.map(x => '<li class="gdl">' + U.dateBox(x) + '<div class="grow"><b>' + esc(x.title) + '</b><div class="mmeta">' + Draws.badge(x.status) + (x.conflict ? '<span class="badge bad">⚠ conflicting dates</span>' : '') + (x.check ? '<span class="badge warn">? check agency site</span>' : '') + '</div><div class="mute">' + esc(Draws.dateLabel(x)) + (x.species ? ' · ' + esc(x.species) : '') + (x.opens ? ' · opens ' + fmtD(x.opens) : '') + '</div>' + (x.date2026 && x.status !== 'confirmed-2027' ? '<div class="dref">2026 deadline: ' + fmtD(x.date2026) + '</div>' : '') + (x.notes ? '<p class="dnote">' + esc(x.notes) + '</p>' : '') + U.ext(x.sourceUrl, 'Agency source ↗', 'glink') + '</div></li>').join('') || '<li class="mute">No draw to apply for.</li>') + '</ul>' +
+    (s.notApplicable?.length ? '<h3>No draw / not applicable</h3><ul class="glist">' + s.notApplicable.map(x => '<li><b>' + esc(x.title) + '</b>' + (x.notes ? ': ' + esc(x.notes) : '') + '</li>').join('') + '</ul>' : '') +
+    (sdl.length ? '<a class="btn sm gfull" href="#/draws/deadlines?st=' + s.code + '&f=all">Set reminders for ' + esc(s.name) + '</a>' : '') + '</section>' +
+    '<section class="card gsec" id="g-fees"><h2>Fees</h2>' + (s.feeYear ? '<div class="mute">Fee year: ' + esc(s.feeYear) + '</div>' : '') + '<ul class="list">' + (s.fees.map(f => '<li class="fee"><div class="feet">' + esc(f.item) + (f.conflict ? ' <span class="badge bad">⚠ conflict</span>' : '') + '</div><div class="feev"><div><span>Resident</span><b class="' + (f.resident === 'check agency site' ? 'warnc' : '') + '">' + esc(f.resident ?? '—') + '</b></div><div><span>Nonresident</span><b class="' + (f.nonresident === 'check agency site' ? 'warnc' : '') + '">' + esc(f.nonresident ?? '—') + '</b></div></div>' + (f.notes?.length ? '<div class="small ' + (f.conflict ? '' : 'mute') + '">' + esc(f.notes.join(' · ')) + '</div>' : '') + (f.sourceUrl ? '<div class="mute small">' + U.ext(f.sourceUrl, 'source ↗') + ' · verified ' + esc(f.lastVerified || s.lastVerified || '') + '</div>' : '') + '</li>').join('') || '<li class="warnc">check agency site</li>') + '</ul>' +
+    '<div class="mute small">“check agency site” = not verified from an official fee page yet. Fees change every year; some include vendor or habitat fees.</div></section>' +
+    (s.guideSteps.length ? '<section class="card gsec" id="g-steps"><h2>How to apply</h2><ol class="steps">' + s.guideSteps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' + (s.agencyUrl ? U.ext(s.agencyUrl, 'Open agency site ↗', 'btn primary gfull') : '') + '</section>' : '') +
+    (s.resultsDates.length ? '<section class="card gsec"><h2>Draw results</h2><ul class="glist">' + s.resultsDates.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>' : '') +
+    '<section class="card gsec" id="g-points"><h2>Point system</h2>' + (s.points ? '<p class="dnote">' + esc(s.points.summary) + '</p>' + (s.points.lossRule ? '<div class="note">' + esc(s.points.lossRule) + '</div>' : '') + '<div class="mute">' + U.ext(s.points.sourceUrl, 'Source ↗') + ' · verified ' + esc(s.points.lastVerified) + '</div>' + (U.hasPts(s) ? '<a class="btn sm gfull" href="#/draws/points?st=' + s.code + '">Edit my ' + esc(s.name) + ' points</a>' : '') : '<p class="dnote">No preference or bonus points.</p>') + '</section>' +
+    (s.flags.length ? '<div class="gsec" id="g-rules">' + Draws.flagDetail(s) + '</div>' : '') +
+    (s.sources.length ? '<section class="card gsec"><h2>Sources</h2><ul class="glist srcs">' + s.sources.map(x => '<li>' + U.ext(x.url, esc(x.title || x.url)) + '</li>').join('') + '</ul>' + (s.lastVerified ? '<div class="mute small">Last verified ' + esc(s.lastVerified) + '</div>' : '') + '</section>' : '') + disc);
+  const go = k => { const el = $('#g-' + k) || $('#g-deadlines'); el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+  $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  if (params.go) setTimeout(() => go(params.go), 60);
 };

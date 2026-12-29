@@ -1,7 +1,7 @@
 /* Router + backup import wiring + offline service worker. */
 (function () {
   function parseHash() {
-    const h = location.hash.replace(/^#\/?/, '') || 'film';
+    const h = location.hash.replace(/^#\/?/, '') || 'draws';
     const [path, qs] = h.split('?'); const parts = path.split('/');
     return { parts, params: Object.fromEntries(new URLSearchParams(qs || '')) };
   }
@@ -16,10 +16,11 @@
         case 'meat': return await Views.meat(parts[1] || 'timer');
         case 'pods': return await Views.pods(parts[1] || 'library', params);
         case 'score': return await Views.score(parts[1], { ...params, sub: parts[2] });
-        case 'draws': return await Views.draws(parts[1] || 'deadlines', params);
-        case 'community': return Views.community();
+        case 'draws': return await Views.draws(parts[1] || 'home', params);
+        case 'codes': return Views.codes();
+        case 'community': return parts[1] === 'feed' ? Views.community() : await Views.packweight(parts[1]);
         case 'data': return await Views.data();
-        default: location.hash = '#/film';
+        default: location.replace('#/draws');
       }
     } catch (e) { console.error(e); document.getElementById('view').innerHTML = `<div class="note red">Something went wrong: ${esc(e.message)}</div>`; }
   }

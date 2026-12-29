@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SWSF Hunt">
-<meta name="description" content="Stay Wild Stay Free Outdoors hunt journal: draw deadlines and preference points, antler scoring, self-filming tools, meat and pack-out tools, podcasts. Works offline. Your data stays on your phone.">
+<meta name="description" content="Stay Wild Stay Free Outdoors hunt journal: draw deadlines and preference points, antler scoring, self-filming tools, meat and pack-out tools, pack weight planner, gear codes, podcasts. Works offline. Your data stays on your phone.">
 <title>SWSF Hunt Journal</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="design/icons/favicon-32.png">
@@ -22,14 +22,15 @@
 </head>
 <body>
 <header class="topbar">
-  <a href="#/film" class="brand"><img src="design/icons/icon-192.png" alt="Stay Wild Stay Free Outdoors logo"><span><b>SWSF</b> Hunt Journal</span></a>
+  <a href="#/draws" class="brand"><img src="design/icons/icon-192.png" alt="Stay Wild Stay Free Outdoors logo"><span><b>SWSF</b> Hunt Journal</span></a>
   <a href="#/data" class="iconbtn" title="Backup &amp; settings" aria-label="Backup and settings">&#9881;</a>
 </header>
 <main id="view"></main>
 <nav class="tabs" id="tabs">
+  <a href="#/draws" data-tab="draws"><span class="ti">&#9744;</span>Draws</a>
+  <a href="#/codes" data-tab="codes" aria-label="Gear Codes"><span class="ti">%</span>Gear Codes</a>
   <a href="#/film" data-tab="film"><span class="ti">&#9673;</span>Film</a>
   <a href="#/meat" data-tab="meat"><span class="ti">&#9874;</span>Meat</a>
-  <a href="#/draws" data-tab="draws"><span class="ti">&#9744;</span>Draws</a>
   <a href="#/score" data-tab="score"><span class="ti">&#10022;</span>Score</a>
   <a href="#/pods" data-tab="pods"><span class="ti">&#9835;</span>Pods</a>
   <a href="#/community" data-tab="community"><span class="ti">&#9734;</span>Camp</a>
@@ -41,6 +42,8 @@
 <script src="js/podcasts.js"></script>
 <script src="js/draws.js"></script>
 <script src="js/scoring.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/packweight.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

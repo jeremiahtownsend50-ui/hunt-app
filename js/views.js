@@ -158,7 +158,7 @@ Views.meatCheck = async tabs => {
 const MEAT_EST = { 'Elk – bull': { bone: 300, boned: 225 }, 'Elk – cow': { bone: 240, boned: 175 }, 'Mule deer – buck': { bone: 105, boned: 70 }, 'Mule deer – doe': { bone: 80, boned: 52 }, 'Whitetail': { bone: 75, boned: 50 }, 'Custom': { bone: 0, boned: 0 } };
 Views.pack = async tabs => {
   const s = Object.assign({ animal: 'Elk – bull', boned: true, meat: '', head: 30, body: 190, maxPct: 30, base: 12, people: 1, miles: 2 }, (await DB.setting('pack')) || {});
-  render(`<h1>Meat & pack-out</h1>${tabs}<div class="card"><h2>Pack-weight planner</h2>
+  render(`<h1>Meat & pack-out</h1>${tabs}<div class="card"><h2>Pack-out planner</h2><a class="btn sm gfull" style="margin:0 0 8px" href="#/community">Plan your gear in Pack Weight ›</a>
   <label>Animal</label><select id="pa">${Object.keys(MEAT_EST).map(k => `<option ${k === s.animal ? 'selected' : ''}>${k}</option>`).join('')}</select>
   <label class="opt"><input type="checkbox" id="pb" ${s.boned ? 'checked' : ''}><span class="grow">Boned out (lighter) – uncheck for bone-in quarters</span></label>
   <div class="row"><div><label>Meat lb (override)</label><input id="pm" inputmode="decimal" value="${esc(s.meat)}" placeholder="auto"></div><div><label>Head/antlers/cape lb</label><input id="ph" inputmode="decimal" value="${s.head}"></div></div>
@@ -182,7 +182,7 @@ Views.pack = async tabs => {
 };
 
 /* ================= COMMUNITY + DATA ================= */
-Views.community = () => render(`<div class="hero card hl"><img src="design/icons/icon-512.png" alt="SWSF logo"><div><h1>Camp</h1><p>Coming soon.</p></div></div>
+Views.community = () => render(`<div class="segs" style="margin-bottom:8px"><button onclick="location.hash='#/community'">Pack Weight</button><button class="on">Community</button></div><div class="hero card hl"><img src="design/icons/icon-512.png" alt="SWSF logo"><div><h1>Camp</h1><p>Coming soon.</p></div></div>
   <div class="card"><p>A place for DIY public-land hunters to share honest gear reviews and trip reports, by <b>Stay Wild Stay Free Outdoors</b>.</p><p class="mute">This needs accounts and a server, so it isn’t built yet. Everything else in the app works with no account and keeps your data on your phone.</p>
   <a class="btn primary" href="https://www.youtube.com/@staywildstayfreeoutdoors" target="_blank" rel="noopener">Watch full hunts on YouTube</a></div>`);
 
@@ -193,7 +193,7 @@ Views.data = async () => {
   const light = document.documentElement.dataset.theme === 'light';
   render(`<h1>Backup & help</h1>
   <div class="card"><h2>Display</h2><label class="check"><input type="checkbox" id="daylight" ${light ? 'checked' : ''}> Daylight theme (high contrast for bright sun)</label><p class="mute small">Dark is the default and easiest on night vision.</p></div>
-  <div class="card"><h2>Your data</h2><p class="small">${cnt('hunt')} hunts · ${cnt('clip')} clips · ${cnt('gear')} batteries/cards · ${(await DB.allPhotos()).length} photos${est ? ` · using ${(est.usage / 1048576).toFixed(1)} MB` : ''}</p>
+  <div class="card"><h2>Your data</h2><p class="small">${cnt('hunt')} hunts · ${cnt('clip')} clips · ${cnt('gear')} batteries/cards · ${cnt('packlist')} pack lists · ${(await DB.allPhotos()).length} photos${est ? ` · using ${(est.usage / 1048576).toFixed(1)} MB` : ''}</p>
   <p class="small">${persisted ? '✅ Storage is marked persistent.' : '⚠️ The browser may clear site data if the phone runs low on space. Back up often.'}</p>
   <div class="row"><button class="primary" id="exp">⇩ Export backup (JSON)</button><button id="imp">⇧ Import backup</button></div>
   ${!persisted ? '<button class="sm" id="persist" style="margin-top:8px">Ask browser to keep my data</button>' : ''}
