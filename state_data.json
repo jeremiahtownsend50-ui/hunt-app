@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "dataVersion": "2026-11-10",
+ "dataVersion": "2026-12-29",
  "statusLabels": {
   "confirmed-2027": "Confirmed for 2027",
   "estimated-from-2026": "Estimated – 2026 date shown in 2027",
@@ -1091,14 +1091,7 @@
    "last_verified": "2026-11-10"
   }
  ],
- "not_researched": [
-  "AL",
-  "GA",
-  "SC",
-  "NY",
-  "NJ",
-  "MD"
- ],
+ "not_researched": [],
  "merge_order": [
   "state_data.json",
   "state_data_east.json",

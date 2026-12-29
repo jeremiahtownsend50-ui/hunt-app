@@ -235,7 +235,7 @@ Views.draws = async (sub = 'home', params = {}) => {
       '<h2>Browse states</h2><div class="sgrid">' + d.states.map(s => '<a href="#/draws/guide?st=' + s.code + '" title="' + esc(s.name) + '" aria-label="' + esc(s.name) + '" class="' + (myStates.has(s.code) ? 'mine' : '') + '">' + s.code + '</a>').join('') + '</div>' +
       (d.notResearched.length ? '<p class="mute">Not yet researched: ' + d.notResearched.map(c => esc(c)).join(' · ') + '. Check the state agency directly.</p>' : '') + disc + '</div>');
     const inp = $('#dsearch'), res = $('#dresults'), home = $('#dhome');
-    inp.oninput = () => { const q = inp.value.trim(); res.hidden = !q; home.hidden = !!q; if (!q) return; const hits = d.states.filter(s => U.matches(s, q)); res.innerHTML = hits.map(stateRow).join('') || '<li class="mute">No state matches “' + esc(q) + '”.</li>'; };
+    inp.oninput = () => { const q = inp.value.trim(); res.hidden = !q; home.hidden = !!q; if (!q) return; const hits = d.states.filter(s => U.matches(s, q)).sort((a, b) => (b.code.toLowerCase() === q.toLowerCase()) - (a.code.toLowerCase() === q.toLowerCase())); res.innerHTML = hits.map(stateRow).join('') || '<li class="mute">No state matches “' + esc(q) + '”.</li>'; };
     inp.onkeydown = e => { if (e.key === 'Enter') { const a = res.querySelector('a'); if (a) location.hash = a.getAttribute('href'); } };
     return;
   }
