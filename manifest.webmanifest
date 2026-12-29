@@ -1,8 +1,8 @@
 {
   "name": "SWSF Hunt Journal - Stay Wild Stay Free Outdoors",
   "short_name": "SWSF Hunt",
-  "description": "onX pin journals, maps, draws & points, antler scoring, self-filming and meat tools for DIY hunters. Offline, no account.",
-  "start_url": "./#/map",
+  "description": "Draws & points, antler scoring, self-filming and meat tools, and podcasts for DIY hunters. Offline, no account.",
+  "start_url": "./#/film",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

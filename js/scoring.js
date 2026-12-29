@@ -48,10 +48,10 @@ const Score = {
       L: { F: 19.375, G: [4.875, 12.375, 11, 9.125, 5.25, 0, 0], H: [4.75, 4.75, 4.75, 5], ab: [1, 2, 1.125, 1.125, 5.375, 5.5, 5.5, 3.125, 1.875] } };
     const c = Score.compute(s); return { col1: c.col1, col2: c.col2, subtotal: c.subtotal, diff: c.diff, E: c.E, final: c.final, gross: c.gross, pass: c.final === 196.25 && c.gross === 210.125 && c.col1 === 72.625 && c.col2 === 81.25 && Math.abs(c.diff - 13.875) < 1e-9 };
   },
-  async cards(kind, id) { // list on hunt / pin pages
+  async cards(kind, id) { // list on hunt pages
     const el = document.getElementById('scorecards'); if (!el) return;
-    const list = (await DB.all('score')).filter(s => (kind === 'hunt' ? s.huntId : s.pinId) === id);
-    el.innerHTML = `<div class="card"><div class="spread"><h2>Score sheets (${list.length})</h2>${kind === 'hunt' ? `<a class="btn sm" href="#/score/new?hunt=${id}">+ Score</a>` : ''}</div><ul class="list">${list.map(s => { const c = Score.compute(s); return `<li><a class="item" href="#/score/${s.id}"><span class="grow"><div class="t">${esc(s.title || sp(s.species).name)}</div><div class="mute small">${sp(s.species).name} · ${s.category} · ${s.method === 'photo' ? 'photo estimate' : 'tape'}</div></span><b>${fmt8(c.final)}</b></a></li>`; }).join('') || '<li class="mute">None yet.</li>'}</ul></div>`;
+    const list = (await DB.all('score')).filter(s => s.huntId === id);
+    el.innerHTML = `<div class="card"><div class="spread"><h2>Score sheets (${list.length})</h2><a class="btn sm" href="#/score/new?hunt=${id}">+ Score</a></div><ul class="list">${list.map(s => { const c = Score.compute(s); return `<li><a class="item" href="#/score/${s.id}"><span class="grow"><div class="t">${esc(s.title || sp(s.species).name)}</div><div class="mute small">${sp(s.species).name} · ${s.category} · ${s.method === 'photo' ? 'photo estimate' : 'tape'}</div></span><b>${fmt8(c.final)}</b></a></li>`; }).join('') || '<li class="mute">None yet.</li>'}</ul></div>`;
   }
 };
 
@@ -87,7 +87,7 @@ Views.score = async (id, params = {}) => {
   }
   const s = await DB.get(id); if (!s) return render('<p>Score sheet not found.</p>');
   if (params.sub === 'photo') return photoTool(s);
-  const S = sp(s.species), n = S.g, pins = await DB.all('pin');
+  const S = sp(s.species), n = S.g;
   const inp = (path, v, w = 74) => `<input class="sc ${s.est[path] ? 'est' : ''}" data-p="${path}" value="${esc(v == null ? '' : fmt8(v))}" inputmode="decimal" style="width:${w}px" placeholder="0 0/8">`;
   const row = (lbl, key, i) => { const g = (S0) => i == null ? S0[key] : S0[key][i]; const r = g(s.R), l = g(s.L); const pr = i == null ? key : key + '.' + i;
     return `<tr><td>${lbl}</td><td>${inp('R.' + pr, r)}</td><td>${inp('L.' + pr, l)}</td><td class="mute" data-d="${pr}">${fmt8(Math.abs((+r || 0) - (+l || 0)))}</td></tr>`; };
@@ -108,7 +108,6 @@ Views.score = async (id, params = {}) => {
   <div class="card"><h2>E. Abnormal points</h2><p class="mute small">Points non-typical in location (from a point, or the bottom/sides of the beam) or extra points beyond the normal pattern. ${s.category === 'typical' ? 'Deducted on a typical sheet.' : 'Added on a non-typical sheet.'}</p>
   <div class="row" style="align-items:flex-start;gap:12px">${['R', 'L'].map(k => `<div style="flex:1"><b>${k === 'R' ? 'Right' : 'Left'}</b>${s[k].ab.map((v, i) => `<div class="row">${inp(k + '.ab.' + i, v, 90)}<button class="sm" data-rmab="${k}.${i}">✕</button></div>`).join('')}<button class="sm" data-addab="${k}">+ point</button></div>`).join('')}</div></div>
   <div class="card"><h2>Journal</h2><label>Hunt</label><select id="sh">${hunts.map(h => `<option value="${h.id}" ${s.huntId === h.id ? 'selected' : ''}>${esc(h.name)}</option>`).join('')}</select>
-  <label>Pin (optional – kill site)</label><select id="spn"><option value="">—</option>${pins.map(p => `<option value="${p.id}" ${s.pinId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
   <label>Title</label><input id="stt" value="${esc(s.title)}"><label>Date</label><input type="date" id="sdt" value="${esc(s.date)}"><label>Notes</label><textarea id="snt" placeholder="Who measured, dried or green, remarks…">${esc(s.notes)}</textarea>
   <div class="row" style="margin-top:8px">${s.huntId ? `<a class="btn sm" href="#/hunt/${s.huntId}">Open hunt →</a>` : ''}<button class="sm" id="scsv">Export sheet (.txt)</button><button class="danger sm" id="sdel">Delete</button></div></div>`);
   const save = debounce(async () => { s.updated = Date.now(); await DB.put(s); }, 300);
@@ -135,7 +134,6 @@ Views.score = async (id, params = {}) => {
   $$('[data-addab]').forEach(b => b.onclick = async () => { s[b.dataset.addab].ab.push(null); await DB.put(s); Views.score(id); });
   $$('[data-rmab]').forEach(b => b.onclick = async () => { const [k, i] = b.dataset.rmab.split('.'); s[k].ab.splice(+i, 1); delete s.est[`${k}.ab.${i}`]; await DB.put(s); Views.score(id); });
   $('#sh').onchange = e => { s.huntId = e.target.value; save(); toast('Moved to hunt'); };
-  $('#spn').onchange = e => { s.pinId = e.target.value; save(); };
   $('#stt').oninput = e => { s.title = e.target.value; save(); }; $('#sdt').onchange = e => { s.date = e.target.value; save(); }; $('#snt').oninput = e => { s.notes = e.target.value; save(); };
   $('#sdel').onclick = async () => { if (!confirm('Delete this score sheet?')) return; if (s.photo?.id) await DB.delPhoto(s.photo.id); await DB.del(s.id); location.hash = '#/score'; };
   $('#scsv').onclick = () => { const c = Score.compute(s), L = [];
